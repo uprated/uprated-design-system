@@ -1,0 +1,25 @@
+/* Web motion tokens. Level is set with data-motion="strong|subtle|off" on <html> (or any
+   section); prefers-reduced-motion always behaves as off. The runtime in
+   components/web/motion/Motion.jsx (ported from the live site) plays entrances once on
+   scroll into view with the Web Animations API, so nothing is hidden without JS.
+   Loops allowed only for: client logo marquee, brand strap, rotating closing word. */
+:root {
+  --up-ease-out: cubic-bezier(.2, .7, .2, 1); /* @kind other */
+  --up-ease-lines: cubic-bezier(.16, 1, .3, 1); /* @kind other */
+  --up-ease-wipe: cubic-bezier(.7, 0, .2, 1); /* @kind other */
+  --up-dur-up: 900ms; /* @kind other */
+  --up-dur-lines: 1100ms; /* @kind other */
+  --up-stagger-lines: 140ms; /* @kind other */
+  --up-dur-stagger: 850ms; /* @kind other */
+  --up-stagger-step: 90ms; /* @kind other */
+  --up-dur-wipe: 1400ms; /* @kind other */
+  --up-dur-flow-draw: 3200ms; /* @kind other */
+  --up-dur-nav: 380ms; /* @kind other */
+  --up-dur-mega: 420ms; /* @kind other */
+  --up-dur-count: 1600ms; /* @kind other */
+  --up-dur-marquee: 40s; /* @kind other */
+  --up-dur-strap: 30s; /* @kind other */
+  --up-dur-rotate: 2600ms; /* @kind other */
+  --up-motion-travel: 1; /* @kind other */
+}
+[data-motion="subtle"] { --up-motion-travel: .45; /* @kind other */ }

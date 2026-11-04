@@ -1,0 +1,70 @@
+<!-- @dsCard group="6 Components" viewport="700x330" name="1 Core" subtitle="Buttons, badges, ruled blocks and fields" -->
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>html,body{margin:0;background:#fff;font-family:var(--up-font-text)}*{box-sizing:border-box}</style>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+</head><body>
+<div id="root"></div>
+<script>
+(function () {
+  var need = ["Button","Badge","Card","Input"];
+  function findNS() {
+    var keys = Object.keys(window);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (/^\d+$/.test(k) || k === 'frames' || k === 'self' || k === 'top' || k === 'parent' || k === 'window') continue;
+      var v;
+      try { v = window[k]; } catch (e) { continue; }
+      if (!v || typeof v !== 'object') continue;
+      var ok = true;
+      for (var j = 0; j < need.length; j++) {
+        try { if (typeof v[need[j]] !== 'function') { ok = false; break; } }
+        catch (e) { ok = false; break; }
+      }
+      if (ok) return v;
+    }
+    return null;
+  }
+  var h = React.createElement;
+  var NS = findNS();
+  var root = ReactDOM.createRoot(document.getElementById('root'));
+  if (!NS) {
+    root.render(h('div', { style: { padding: 20, fontWeight: 300, fontSize: 15, color: 'var(--up-text-muted)' } },
+      'Component bundle not built yet \u2014 this card renders once _ds_bundle.js is generated.'));
+    return;
+  }
+  var Button = NS.Button, Badge = NS.Badge, Card = NS.Card, Input = NS.Input;
+  function Demo() {
+    return h('div', { style: { padding: 20, display: 'flex', flexDirection: 'column', gap: 22 } },
+      h('div', { style: { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } },
+        h(Button, { variant: 'primary' }, 'Book a consultation'),
+        h(Button, { variant: 'sapphire' }, 'Download brochure'),
+        h(Button, { variant: 'solid' }, 'View work'),
+        h(Button, { variant: 'outline' }, 'Secondary'),
+        h(Button, { variant: 'primary', disabled: true }, 'Disabled')
+      ),
+      h('div', { style: { display: 'flex', gap: 12, alignItems: 'center' } },
+        h(Button, { size: 'sm' }, 'Small'),
+        h(Button, { size: 'md' }, 'Medium'),
+        h(Button, { size: 'lg' }, 'Large'),
+        h(Button, { size: 'md', shape: 'square', variant: 'outline' }, 'Square')
+      ),
+      h('div', { style: { display: 'flex', gap: 10, alignItems: 'center' } },
+        h(Badge, { tone: 'green' }, 'Case study'),
+        h(Badge, { tone: 'sapphire' }, 'Phase 2'),
+        h(Badge, { tone: 'black' }, 'Ongoing'),
+        h(Badge, { tone: 'outline' }, 'Draft')
+      ),
+      h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40 } },
+        h(Card, { eyebrow: 'Phase 1', title: 'Discovery & planning' }, 'Platform selection, project scoping, SEO information architecture.'),
+        h(Card, { title: 'Creative that sells', accent: 'var(--up-sapphire)' }, 'Storytelling built to sell, not only to signal.')
+      ),
+      h(Input, { label: 'Work email', placeholder: 'you@company.com' })
+    );
+  }
+  root.render(h(Demo));
+})();
+</script>
+</body></html>

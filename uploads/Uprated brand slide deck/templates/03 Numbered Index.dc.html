@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./image-slot.js"></script>
+
+<style>
+  @font-face { font-family: 'Gilroy'; src: url('fonts/Gilroy-ExtraBold.otf') format('opentype'); font-weight: 800; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Gilroy'; src: url('fonts/Gilroy-Light.otf') format('opentype'); font-weight: 300; font-style: normal; font-display: swap; }
+  body { margin: 0; background: #000; }
+  a { color: #A6FE5A; text-decoration: none; }
+  a:hover { color: #5F5EF5; }
+</style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+
+<section data-label="03 Numbered Index" data-speaker-notes="TEMPLATE — Numbered index — two-column, 70px number track; fits up to 8 items" style="background:#fff;color:#000;font-family:'Gilroy','Helvetica Neue',Helvetica,Arial,sans-serif;overflow:hidden">
+  <div style="position:absolute;top:56px;left:96px;right:96px;display:flex;justify-content:flex-end;font-size:24px;letter-spacing:.2em;text-transform:uppercase;color:#8a8a8a"><span>Agenda</span></div>
+  <h2 style="position:absolute;left:96px;top:168px;margin:0;font-size:96px;line-height:.89;letter-spacing:0;font-weight:800;text-transform:uppercase">Agenda</h2>
+  <div style="position:absolute;left:96px;right:96px;top:320px;display:grid;grid-template-columns:1fr 1fr;column-gap:120px">
+    <div style="display:grid;grid-template-columns:70px 1fr;column-gap:32px;align-items:baseline;border-top:1px solid #111;padding:20px 0">
+      <span style="font-size:30px;font-weight:800;color:#8a8a8a;min-width:70px">01</span>
+      <div><div style="font-size:38px;font-weight:800;text-transform:uppercase;letter-spacing:0">Objectives</div><div style="margin-top:8px;font-size:25px;color:#555">An overview of objectives</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:70px 1fr;column-gap:32px;align-items:baseline;border-top:1px solid #111;padding:20px 0">
+      <span style="font-size:30px;font-weight:800;color:#8a8a8a;min-width:70px">05</span>
+      <div><div style="font-size:38px;font-weight:800;text-transform:uppercase;letter-spacing:0">Technical Considerations</div><div style="margin-top:8px;font-size:25px;color:#555">Platform, ecommerce and the configurator</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:70px 1fr;column-gap:32px;align-items:baseline;border-top:1px solid #ddd;padding:20px 0">
+      <span style="font-size:30px;font-weight:800;color:#8a8a8a;min-width:70px">02</span>
+      <div><div style="font-size:38px;font-weight:800;text-transform:uppercase;letter-spacing:0">Our Approach</div><div style="margin-top:8px;font-size:25px;color:#555">Our top-line approach</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:70px 1fr;column-gap:32px;align-items:baseline;border-top:1px solid #ddd;padding:20px 0">
+      <span style="font-size:30px;font-weight:800;color:#8a8a8a;min-width:70px">06</span>
+      <div><div style="font-size:38px;font-weight:800;text-transform:uppercase;letter-spacing:0">Phases &amp; Collaboration</div><div style="margin-top:8px;font-size:25px;color:#555">Collaboration is key</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:70px 1fr;column-gap:32px;align-items:baseline;border-top:1px solid #ddd;padding:20px 0">
+      <span style="font-size:30px;font-weight:800;color:#8a8a8a;min-width:70px">03</span>
+      <div><div style="font-size:38px;font-weight:800;text-transform:uppercase;letter-spacing:0">Creative Direction</div><div style="margin-top:8px;font-size:25px;color:#555">Key considerations for design</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:70px 1fr;column-gap:32px;align-items:baseline;border-top:1px solid #ddd;padding:20px 0">
+      <span style="font-size:30px;font-weight:800;color:#8a8a8a;min-width:70px">07</span>
+      <div><div style="font-size:38px;font-weight:800;text-transform:uppercase;letter-spacing:0">Commercials</div><div style="margin-top:8px;font-size:25px;color:#555">Investment and next steps</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:70px 1fr;column-gap:32px;align-items:baseline;border-top:1px solid #ddd;border-bottom:1px solid #ddd;padding:20px 0">
+      <span style="font-size:30px;font-weight:800;color:#8a8a8a;min-width:70px">04</span>
+      <div><div style="font-size:38px;font-weight:800;text-transform:uppercase;letter-spacing:0">Driving Conversion</div><div style="margin-top:8px;font-size:25px;color:#555">Greater impact, measurable ROI</div></div>
+    </div>
+    <div></div>
+  </div>
+  <img src="logo-dark.png" alt="Uprated" style="position:absolute;right:96px;bottom:48px;height:92px;width:auto;display:block" />
+</section>
+
+</x-import>
+</x-dc>
+</body>
+</html>

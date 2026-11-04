@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../../tokens/fonts.css">
+<link rel="stylesheet" href="../../tokens/colors.css">
+<link rel="stylesheet" href="../../tokens/typography.css">
+<link rel="stylesheet" href="../../tokens/layout.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+body{margin:0;background:#000;font-family:var(--up-font-text);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.7}
+:focus-visible{outline:2px solid var(--up-sapphire);outline-offset:4px}
+</style>
+</helmet>
+
+<div style="background:#fff;color:#000;font-family:var(--up-font-text);overflow-x:clip">
+
+<header data-screen-label="Nav" onMouseLeave="{{ closeMega }}" style="position:sticky;top:0;z-index:50;background:{{ navBg }};color:{{ navInk }};transition:background-color 380ms ease, color 380ms ease">
+  <div style="max-width:2000px;margin:0 auto;padding:16px clamp(20px,5vw,96px);display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <a href="Home.dc.html" style="position:relative;display:block;flex:none">
+      <img src="assets/logo-white.png" alt="Uprated" style="height:clamp(48px,5vw,80px);width:auto;display:block;opacity:{{ logoWhiteOp }};transition:opacity 380ms ease">
+      <img src="assets/logo-black.png" alt="" aria-hidden="true" style="position:absolute;left:0;top:0;height:clamp(48px,5vw,80px);width:auto;display:block;opacity:{{ logoBlackOp }};transition:opacity 380ms ease">
+    </a>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;align-items:center;gap:clamp(24px,3vw,48px);font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase">
+        <button type="button" onMouseEnter="{{ openMega }}" onClick="{{ toggleMega }}" aria-expanded="{{ megaOpen }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 0;color:{{ servicesColor }};transition:color 380ms ease">
+          <span>Services</span>
+          <span style="width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY({{ chevY }}) rotate({{ chevRot }});transition:transform 200ms ease"></span>
+        </button>
+        <a href="#" onMouseEnter="{{ closeMega }}" style="padding:12px 0">Work</a>
+        <a href="#" onMouseEnter="{{ closeMega }}" style="padding:12px 0">Sectors</a>
+        <a href="#" onMouseEnter="{{ closeMega }}" style="padding:12px 0">About</a>
+      </nav>
+      <a href="#enquire" onMouseEnter="{{ closeMega }}" style="opacity:1;flex:none"><x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.Button" variant="primary" size="sm" hint-size="120px,38px">Let's chat</x-import></a>
+    </sc-if>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:44px;font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase">
+        <span>{{ menuLabel }}</span>
+        <span style="position:relative;width:26px;height:14px">
+          <span style="position:absolute;left:0;right:0;top:{{ barTop }};height:2px;background:var(--up-green);transform:rotate({{ barRotA }});transition:all 220ms ease"></span>
+          <span style="position:absolute;left:0;right:0;top:{{ barBot }};height:2px;background:var(--up-green);transform:rotate({{ barRotB }});transition:all 220ms ease"></span>
+        </span>
+      </button>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+    <div aria-hidden="{{ megaHidden }}" style="position:absolute;left:0;right:0;top:calc(100% - 1px);padding-top:1px;background:{{ navBg }};color:#000;clip-path:inset(0 0 {{ megaClip }} 0);visibility:{{ megaVis }};pointer-events:{{ megaPE }};transition:background-color 380ms ease, clip-path 420ms cubic-bezier(.2,.7,.2,1), visibility 0s linear {{ megaVisDelay }}">
+      <div style="opacity:{{ megaOpacity }};transform:translateY({{ megaY }});transition:opacity 320ms ease, transform 420ms cubic-bezier(.2,.7,.2,1);max-width:2000px;margin:0 auto;padding:clamp(40px,4vw,64px) clamp(20px,5vw,96px) clamp(40px,4vw,56px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0">
+        <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:22px;padding:0 clamp(16px,2vw,32px)">
+            <a href="#" style="font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;font-size:clamp(20px,1.7vw,26px);line-height:0.95;color:#000;text-wrap:balance">{{ g.title }}</a>
+            <div style="display:flex;flex-direction:column">
+              <sc-for list="{{ g.links }}" as="l" hint-placeholder-count="3">
+                <a href="{{ l.href }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;font-weight:{{ l.weight }};font-size:16px;color:{{ l.megaColor }}">
+                  <span>{{ l.label }}</span>
+                  <sc-if value="{{ l.current }}" hint-placeholder-val="{{ false }}"><span style="flex:none;width:22px;height:8px;border-radius:999px;background:var(--up-sapphire)"></span></sc-if>
+                </a>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ mobileMenuVisible }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:100%;height:calc(100vh - 100%);overflow-y:auto;background:#000">
+      <div style="padding:8px clamp(20px,5vw,96px) 40px;display:flex;flex-direction:column">
+        <div style="padding:20px 0 8px;font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-green)">Services</div>
+        <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="4">
+          <div style="">
+            <button type="button" onClick="{{ g.toggle }}" aria-expanded="{{ g.open }}" style="all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;font-size:22px;line-height:1;color:#fff">
+              <span>{{ g.title }}</span>
+              <span style="position:relative;flex:none;width:16px;height:16px">
+                <span style="position:absolute;left:0;top:7px;width:16px;height:2px;background:var(--up-green)"></span>
+                <span style="position:absolute;left:7px;top:0;width:2px;height:16px;background:var(--up-green);transform:scaleY({{ g.vScale }});transition:transform 220ms ease"></span>
+              </span>
+            </button>
+            <sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;padding:0 0 16px">
+                <sc-for list="{{ g.links }}" as="l" hint-placeholder-count="3">
+                  <a href="{{ l.href }}" style="display:flex;align-items:center;gap:12px;min-height:44px;font-weight:{{ l.weight }};font-size:17px;color:{{ l.color }}">
+                    <span>{{ l.label }}</span>
+                    <sc-if value="{{ l.current }}" hint-placeholder-val="{{ false }}"><span style="flex:none;width:22px;height:8px;border-radius:999px;background:var(--up-green)"></span></sc-if>
+                  </a>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <div style="display:flex;flex-direction:column;padding-top:16px">
+          <a href="#" style="min-height:56px;display:flex;align-items:center;font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;font-size:22px">Work</a>
+          <a href="#" style="min-height:56px;display:flex;align-items:center;font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;font-size:22px">Sectors</a>
+          <a href="#" style="min-height:56px;display:flex;align-items:center;font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;font-size:22px">About</a>
+        </div>
+        <a href="#enquire" onClick="{{ toggleMenu }}" style="opacity:1;margin-top:32px;align-self:flex-start"><x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.Button" variant="primary" size="md" hint-size="150px,50px">Let's chat</x-import></a>
+      </div>
+    </div>
+  </sc-if>
+</header>
+
+<section data-screen-label="Hero" style="position:relative;background:#000;color:#fff;overflow:hidden;min-height:{{ heroMinH }};display:flex;align-items:flex-end">
+  <sc-if value="{{ heroVideo }}" hint-placeholder-val="{{ true }}">
+    <video src="assets/hero-film.mp4" data-herovid="1" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></video>
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.15) 85%);pointer-events:none"></div>
+  </sc-if>
+  <sc-if value="{{ heroFlow }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;right:0;top:-15%;height:130%;aspect-ratio:886/942;transform:translateX(38%);pointer-events:none" data-flow="1">
+      <x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.FlowMark" path="a" width="100%" height="100%" opacity="{{ flowOpacity }}" hint-size="100%,100%"></x-import>
+    </div>
+  </sc-if>
+  <div style="position:relative;width:100%;box-sizing:border-box;max-width:2000px;margin:0 auto;padding:clamp(80px,12vw,180px) clamp(20px,5vw,96px) clamp(64px,8vw,120px)">
+    <h1 data-anim="lines" style="margin:0;font-family:var(--up-font-display);text-transform:uppercase;letter-spacing:0;line-height:0.89;font-size:clamp(40px,7.2vw,132px)">
+      <span style="display:block;font-weight:800;white-space:nowrap">Clarity when</span>
+      <span style="display:block;font-weight:800;white-space:nowrap">you need it.</span>
+      <span style="display:block;font-weight:300;white-space:nowrap">Momentum when</span>
+      <span style="display:block;font-weight:300;white-space:nowrap">it matters.</span>
+    </h1>
+    <div data-anim="up" style="display:flex;flex-direction:column;gap:40px;align-items:flex-start;margin-top:clamp(40px,5vw,72px);max-width:max(300px,min(580px,46vw))">
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="#contact" style="opacity:1"><x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.Button" variant="primary" size="md" hint-size="130px,50px">Let's chat</x-import></a>
+        <a href="#work" style="opacity:1"><x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.Button" variant="ghostDark" size="md" hint-size="150px,50px">See the work</x-import></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Clients" style="background:#fff">
+  <div style="padding:clamp(24px,3vw,48px) 0">
+    <div data-anim="up" style="overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)">
+      <div data-marquee="1" style="display:flex;width:max-content">
+      <div style="flex:none;display:flex;align-items:center;gap:clamp(48px,5vw,88px);padding-right:clamp(48px,5vw,88px)">
+        <sc-for list="{{ clients }}" as="c" hint-placeholder-count="12">
+          <div aria-label="{{ c.name }}" role="img" style="flex:none;height:128px;display:flex;align-items:center;gap:14px;color:#000">
+            <span aria-hidden="true" style="flex:none;width:{{ c.mw }};height:{{ c.mh }};border-radius:{{ c.mr }};background:{{ c.mbg }};box-shadow:{{ c.mring }};transform:rotate({{ c.mrot }})"></span>
+            <span aria-hidden="true" style="font-family:{{ c.font }};font-weight:{{ c.w }};text-transform:{{ c.tt }};letter-spacing:{{ c.ls }};font-size:{{ c.fs }};line-height:1;white-space:nowrap">{{ c.name }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="flex:none;display:flex;align-items:center;gap:clamp(48px,5vw,88px);padding-right:clamp(48px,5vw,88px)">
+        <sc-for list="{{ clients }}" as="c" hint-placeholder-count="12">
+          <div aria-label="{{ c.name }}" role="img" style="flex:none;height:128px;display:flex;align-items:center;gap:14px;color:#000">
+            <span aria-hidden="true" style="flex:none;width:{{ c.mw }};height:{{ c.mh }};border-radius:{{ c.mr }};background:{{ c.mbg }};box-shadow:{{ c.mring }};transform:rotate({{ c.mrot }})"></span>
+            <span aria-hidden="true" style="font-family:{{ c.font }};font-weight:{{ c.w }};text-transform:{{ c.tt }};letter-spacing:{{ c.ls }};font-size:{{ c.fs }};line-height:1;white-space:nowrap">{{ c.name }}</span>
+          </div>
+        </sc-for>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Intro" style="background:#fff">
+  <div style="max-width:2000px;margin:0 auto;padding:clamp(80px,10vw,160px) clamp(20px,5vw,96px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(28px,3vw,44px)">
+    <div data-anim="up" style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-grey-500)">Why we exist</div>
+    <h2 data-anim="lines" style="margin:0;font-family:var(--up-font-display);text-transform:uppercase;letter-spacing:0;line-height:0.95;font-size:clamp(36px,6vw,104px)">
+      <span style="display:block;font-weight:800;white-space:nowrap">Our purpose <span data-pill="1" aria-hidden="true" style="position:relative;display:inline-block;vertical-align:-0.06em;width:2em;height:0.8em;margin:0 0.14em;border-radius:999px;overflow:hidden;background:var(--up-grey-200)"><span style="position:absolute;inset:0"><image-slot id="pill-hydroflask" shape="pill" placeholder="Hydro Flask"></image-slot></span></span></span>
+      <span style="display:block;font-weight:800;white-space:nowrap">is simple.</span>
+      <span style="display:block;font-weight:300;white-space:nowrap">Help <span data-pill="1" aria-hidden="true" style="position:relative;display:inline-block;vertical-align:-0.06em;width:2em;height:0.8em;margin:0 0.14em;border-radius:999px;overflow:hidden;background:var(--up-grey-200)"><span style="position:absolute;inset:0"><image-slot id="pill-barrys" shape="pill" placeholder="Barry's"></image-slot></span></span> ambitious</span>
+      <span style="display:block;font-weight:300;white-space:nowrap">D2C brands grow.</span>
+    </h2>
+    <div data-anim="up" style="display:flex;flex-direction:column;align-items:center;gap:20px;max-width:560px">
+      <p style="margin:0;font-weight:300;font-size:clamp(19px,1.7vw,24px);line-height:1.4;color:#000;text-wrap:pretty">Because the brands shaping the future deserve partners who can see around corners.</p>
+      <p style="margin:0;font-weight:300;font-size:clamp(17px,1.4vw,19px);line-height:1.45;color:var(--up-grey-600);text-wrap:pretty">We exist to translate insight, culture and data into work that feels fresh, distinctive and strategically sound.</p>
+    </div>
+  </div>
+</section>
+
+<sc-if value="{{ sepStrap }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Brand strap" aria-label="Clarity when you need it. Momentum when it matters." role="img" style="background:#000;color:#fff;overflow:hidden;padding:clamp(28px,3.4vw,52px) 0">
+  <div data-strap="1" style="display:flex;width:max-content">
+    <sc-for list="{{ strapItems }}" as="s" hint-placeholder-count="4">
+      <span aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:clamp(20px,2.4vw,40px);padding-right:clamp(20px,2.4vw,40px);font-family:var(--up-font-display);text-transform:uppercase;letter-spacing:0;line-height:0.89;font-size:clamp(32px,4.4vw,72px);white-space:nowrap">
+        <span style="font-weight:800">Clarity when you need it.</span>
+        <span style="flex:none;width:clamp(44px,4vw,68px);height:clamp(12px,1.1vw,18px);border-radius:999px;background:var(--up-green)"></span>
+        <span style="font-weight:300">Momentum when it matters.</span>
+        <span style="flex:none;width:clamp(44px,4vw,68px);height:clamp(12px,1.1vw,18px);border-radius:999px;background:var(--up-green)"></span>
+      </span>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ sepRule }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="background:#fff;padding:0 clamp(20px,5vw,96px)"><div style="max-width:2000px;margin:0 auto;display:flex;align-items:center;gap:20px"><span style="flex:1;height:1px;background:#111"></span><span style="width:56px;height:14px;border-radius:999px;background:var(--up-sapphire)"></span><span style="flex:1;height:1px;background:#111"></span></div></div>
+</sc-if>
+
+<section data-screen-label="Where brands get stuck" style="background:{{ stuckBg }};color:{{ stuckInk }};transition:background-color 300ms ease">
+  <div style="max-width:2000px;margin:0 auto;padding:clamp(72px,9vw,140px) clamp(20px,5vw,96px) clamp(64px,8vw,120px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,5vw,96px);align-items:start">
+    <div style="position:sticky;top:150px;display:flex;flex-direction:column;gap:28px">
+      <div data-anim="up" style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:{{ stuckLabel }}">Where brands get stuck</div>
+      <h2 data-anim="lines" style="margin:0;font-family:var(--up-font-display);text-transform:uppercase;letter-spacing:0;line-height:0.89;font-size:clamp(40px,4.8vw,80px);text-wrap:balance">
+        <span style="display:block;font-weight:800">Five things that stall ambitious brands,</span>
+        <span style="display:block;font-weight:300">and how we move them.</span>
+      </h2>
+    </div>
+    <div>
+      <ol data-anim="stagger" style="list-style:none;margin:0;padding:0;border-top:1px solid {{ stuckRule }}">
+        <sc-for list="{{ stuck }}" as="p" hint-placeholder-count="5">
+          <li style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.4vw,40px);padding:clamp(28px,3vw,44px) 0;border-bottom:1px solid {{ stuckRow }}">
+            <span aria-hidden="true" style="font-family:var(--up-font-display);font-weight:800;font-size:clamp(36px,4vw,64px);line-height:0.85;color:{{ stuckAccent }};min-width:1.3em">{{ p.n }}</span>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:{{ stuckLabel }}">{{ p.label }}</div>
+              <h3 style="margin:0;font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;letter-spacing:0;font-size:clamp(26px,2.8vw,44px);line-height:0.95;color:{{ stuckInk }};text-wrap:balance">{{ p.q }}</h3>
+              <p style="margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:clamp(18px,1.6vw,22px);line-height:1.25">
+                <span style="font-weight:300;color:{{ stuckMuted }}">{{ p.from }}</span>
+                <span aria-hidden="true" style="flex:none;width:28px;height:8px;border-radius:999px;background:{{ stuckAccent }}"></span>
+                <span style="font-weight:700;color:{{ stuckInk }}">{{ p.to }}</span>
+              </p>
+              <p style="margin:0;max-width:560px;font-weight:300;font-size:17px;line-height:1.45;color:{{ stuckMuted }};text-wrap:pretty">{{ p.body }}</p>
+              <sc-if value="{{ perItemCta }}" hint-placeholder-val="{{ false }}">
+                <a href="#" style="align-self:flex-start;display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:700;font-size:15px;color:var(--up-sapphire)" style-focus="outline:2px solid var(--up-sapphire);outline-offset:4px;border-radius:4px">
+                  <span style="border-bottom:1px solid var(--up-sapphire);padding-bottom:2px">{{ p.offer }}</span>
+                  <span aria-hidden="true" style="width:22px;height:8px;border-radius:999px;background:var(--up-sapphire)"></span>
+                </a>
+              </sc-if>
+            </div>
+          </li>
+        </sc-for>
+      </ol>
+      <div data-anim="up" style="display:flex;flex-direction:column;gap:24px;padding-top:clamp(36px,4vw,56px)">
+        <div style="font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;font-size:clamp(24px,2.2vw,34px);line-height:0.95;color:{{ stuckInk }}">Not sure where you're stuck?</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px">
+          <sc-if value="{{ sectionCta }}" hint-placeholder-val="{{ true }}">
+            <x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.Button" variant="{{ stuckBtn }}" size="md" on-click="{{ goScorecard }}" hint-size="420px,50px">Take the Digital Strategy Maturity Scorecard</x-import>
+          </sc-if>
+          <a href="#contact" style="display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:17px;color:{{ stuckInk }}" style-focus="outline:2px solid var(--up-sapphire);outline-offset:4px;border-radius:4px"><span style="border-bottom:1px solid {{ stuckInk }};padding-bottom:2px">Talk to us</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" data-screen-label="Work" data-hscroll="1" style="position:relative;background:#000;color:#fff">
+  <div data-hsticky="1" style="position:{{ workPos }};top:0;height:{{ workStickyH }};display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3vh,36px);overflow:hidden;padding:clamp(104px,13vh,132px) 0 clamp(28px,5vh,56px);box-sizing:border-box">
+    <div style="max-width:2000px;width:100%;margin:0 auto;padding:0 clamp(20px,5vw,96px);box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 24px">
+      <div>
+        <div data-anim="up" style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-green);margin-bottom:18px">Selected work</div>
+        <h2 data-anim="lines" style="margin:0;font-family:var(--up-font-display);text-transform:uppercase;letter-spacing:0;line-height:0.89;font-size:clamp(40px,5vw,80px)">
+          <span style="display:block;font-weight:800">Brands we've</span>
+          <span style="display:block;font-weight:300">helped grow.</span>
+        </h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:20px">
+        <div style="flex:none;white-space:nowrap;font-weight:700;font-size:13px;letter-spacing:0.2em"><span data-hcount="1">01</span> / {{ workTotal }}</div>
+        <div style="position:relative;width:clamp(100px,14vw,200px);height:10px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden">
+          <div data-hbar="1" style="position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:999px;background:var(--up-green);transform-origin:left center;transform:scaleX(0.17)"></div>
+        </div>
+      </div>
+    </div>
+    <div data-hviewport="1" style="flex:1;min-height:0;overflow-x:{{ workOverflow }};scroll-snap-type:x mandatory;scroll-padding-inline:clamp(20px,5vw,96px);scrollbar-width:none;-webkit-overflow-scrolling:touch">
+      <div data-htrack="1" style="display:flex;gap:clamp(16px,2vw,32px);height:100%;padding:0 clamp(20px,5vw,96px);width:max-content;will-change:transform">
+        <sc-for list="{{ work }}" as="w" hint-placeholder-count="6">
+          <a href="#" data-hcard="1" style="position:relative;display:block;flex:none;height:100%;min-height:{{ workCardMinH }};width:{{ workCardW }};scroll-snap-align:start;overflow:hidden;background:#111;color:#fff;opacity:1">
+            <div data-himg="1" style="position:absolute;top:0;bottom:0;left:-8%;right:-8%;will-change:transform">
+              <image-slot id="{{ w.id }}" shape="rect" placeholder="{{ w.hint }}"></image-slot>
+            </div>
+            <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.45) 42%,rgba(0,0,0,0) 72%);pointer-events:none"></div>
+            <div style="position:absolute;left:clamp(12px,1.6vw,24px);top:clamp(4px,1vw,12px);font-family:var(--up-font-display);font-weight:800;font-size:clamp(96px,14vw,240px);line-height:0.8;color:var(--up-green);pointer-events:none">{{ w.n }}</div>
+            <div data-htext="1" style="position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,2.6vw,44px);display:flex;flex-direction:column;gap:14px;pointer-events:none">
+              <div style="font-weight:700;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-green)">{{ w.tag }}</div>
+              <div style="font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;font-size:clamp(40px,5.6vw,104px);line-height:0.88;max-width:12ch">{{ w.client }}</div>
+              <p style="margin:0;max-width:440px;font-weight:300;font-size:clamp(16px,1.3vw,19px);line-height:1.4;color:#fff;text-wrap:pretty">{{ w.body }}</p>
+              <div style="display:flex;align-items:center;gap:12px;padding-top:6px;font-weight:700;font-size:14px">
+                <span>See the project</span>
+                <span style="width:36px;height:10px;border-radius:999px;background:var(--up-green)"></span>
+              </div>
+            </div>
+          </a>
+        </sc-for>
+        <a href="#" data-hcard="1" style="position:relative;flex:none;height:100%;min-height:{{ workCardMinH }};width:{{ workEndW }};scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;gap:24px;padding:clamp(20px,2.6vw,44px);box-sizing:border-box;background:var(--up-green);color:#000;opacity:1">
+          <div style="font-family:var(--up-font-display);text-transform:uppercase;font-size:clamp(40px,4.6vw,80px);line-height:0.89"><span style="display:block;font-weight:800">All</span><span style="display:block;font-weight:300">the work.</span></div>
+          <div style="display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px"><span>View every project</span><span style="width:36px;height:10px;border-radius:999px;background:#000"></span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Services" style="background:var(--up-sapphire);color:#fff">
+  <div style="max-width:2000px;margin:0 auto;padding:clamp(80px,9vw,140px) clamp(20px,5vw,96px)">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:clamp(48px,6vw,88px)">
+      <div>
+        <div data-anim="up" style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:#fff;margin-bottom:24px">What we do</div>
+        <h2 data-anim="lines" style="margin:0;font-family:var(--up-font-display);text-transform:uppercase;letter-spacing:0;line-height:0.89;font-size:clamp(44px,6vw,96px)">
+          <span style="display:block;font-weight:800">Four disciplines.</span>
+          <span style="display:block;font-weight:300">One direction.</span>
+        </h2>
+      </div>
+      <p data-anim="up" style="margin:0;max-width:380px;font-weight:300;font-size:19px;line-height:1.4;color:#fff">Take one, or all four. They work best when they talk to each other.</p>
+    </div>
+    <div data-anim="stagger" style="border-top:1px solid #fff">
+      <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="4">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px clamp(24px,4vw,72px);padding:clamp(28px,3vw,44px) 0;border-bottom:1px solid rgba(255,255,255,.4)">
+          <div style="display:flex;gap:clamp(16px,2vw,32px);align-items:baseline">
+            <span style="font-family:var(--up-font-display);font-weight:800;font-size:clamp(32px,4vw,64px);line-height:0.9;color:var(--up-green)">{{ p.n }}</span>
+            <span style="font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;font-size:clamp(24px,2.8vw,44px);line-height:0.95;text-wrap:balance">{{ p.title }}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:22px">
+            <p style="margin:0;max-width:540px;font-weight:300;font-size:clamp(17px,1.4vw,20px);line-height:1.4;color:#fff;text-wrap:pretty">{{ p.body }}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <sc-for list="{{ p.links }}" as="l" hint-placeholder-count="3">
+                <a href="{{ l.href }}" style="display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px #fff;font-weight:700;font-size:14px;color:#fff">{{ l.label }}</a>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="How we think" style="position:relative;background:#000;color:#fff;overflow:hidden">
+  <div style="position:absolute;left:0;top:-15%;height:130%;aspect-ratio:886/942;transform:translateX(-15%);pointer-events:none" data-flow="1">
+    <x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.FlowMark" path="b" width="100%" height="100%" opacity="0.3" hint-size="100%,100%"></x-import>
+  </div>
+  <div style="position:relative;max-width:2000px;margin:0 auto;padding:clamp(80px,9vw,140px) clamp(20px,5vw,96px)">
+    <div data-anim="up" style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-green);margin-bottom:24px">How we think</div>
+    <div data-anim="stagger" style="display:flex;flex-direction:column;border-top:1px solid var(--up-rule-inverse)">
+      <sc-for list="{{ loop }}" as="l" hint-placeholder-count="3">
+        <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:baseline;padding:clamp(24px,3vw,40px) 0;border-bottom:1px solid var(--up-rule-inverse)">
+          <span style="font-weight:700;font-size:13px;letter-spacing:0.2em;color:var(--up-green)">{{ l.n }}</span>
+          <div style="font-family:var(--up-font-display);text-transform:uppercase;font-size:clamp(34px,5.4vw,88px);line-height:0.92;text-wrap:balance"><span style="font-weight:800">{{ l.a }}</span> <span style="font-weight:300">{{ l.b }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+    <p data-anim="up" style="margin:clamp(32px,4vw,56px) 0 0;max-width:560px;font-weight:300;font-size:clamp(18px,1.5vw,21px);line-height:1.4;color:var(--up-grey-ink-dark);text-wrap:pretty">A loop, not a hand-off. Every campaign teaches us something, and it goes straight back into the next decision.</p>
+  </div>
+</section>
+
+<section data-screen-label="Testimonial" style="background:#fff">
+  <div style="max-width:2000px;margin:0 auto;padding:clamp(80px,9vw,140px) clamp(20px,5vw,96px)">
+    <div data-anim="up" style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-grey-500);margin-bottom:24px">In their words</div>
+    <blockquote data-anim="lines" style="margin:0;border-top:1px solid #111;padding-top:clamp(32px,4vw,56px);font-family:var(--up-font-display);text-transform:uppercase;letter-spacing:0;line-height:0.92;font-size:clamp(36px,5.2vw,84px);max-width:1200px">
+      <span style="display:block;font-weight:800">There is no ego,</span>
+      <span style="display:block;font-weight:800">just action.</span>
+      <span style="display:block;font-weight:300">Confident and collaborative.</span>
+    </blockquote>
+    <div data-anim="up" style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin-top:clamp(32px,4vw,48px)">
+      <span style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase">Paul Blue</span>
+      <span style="font-weight:300;font-size:17px;color:var(--up-grey-600)">Brakeburn</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" data-screen-label="Close" style="position:relative;background:var(--up-green);color:#000;overflow:hidden">
+  <div style="position:absolute;right:0;top:-15%;height:130%;aspect-ratio:886/942;transform:translateX(38%);pointer-events:none" data-flow="1">
+    <x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.FlowMark" path="a" color="#000" width="100%" height="100%" opacity="{{ flowOpacity }}" hint-size="100%,100%"></x-import>
+  </div>
+  <div style="position:relative;max-width:2000px;margin:0 auto;padding:clamp(80px,10vw,160px) clamp(20px,5vw,96px)">
+    <h2 data-anim="lines" style="margin:0;max-width:80%;font-family:var(--up-font-display);text-transform:uppercase;letter-spacing:0;line-height:0.89;font-size:clamp(52px,8vw,140px)">
+      <span style="display:block;font-weight:800">Let's talk about</span>
+      <span style="display:block;font-weight:300;overflow:hidden;padding-bottom:0.08em"><span data-cycle="1" style="display:inline-block;white-space:nowrap">what's next.</span></span>
+    </h2>
+    <div data-anim="up" style="display:flex;flex-direction:column;gap:28px;margin-top:clamp(48px,5vw,80px)">
+      <div style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase">So, where are you at?</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;max-width:1100px">
+        <sc-for list="{{ choices }}" as="c" hint-placeholder-count="2">
+          <a href="#" style="display:flex;flex-direction:column;gap:18px;padding:clamp(24px,3vw,40px);border-radius:0;box-shadow:inset 0 0 0 1px #000;color:#000;background:var(--up-green);transition:background-color 320ms ease, color 320ms ease;opacity:1" style-hover="background:#000;color:var(--up-green);opacity:1" style-focus="outline:3px solid #000;outline-offset:4px">
+            <span style="font-family:var(--up-font-display);text-transform:uppercase;font-size:clamp(34px,3.6vw,60px);line-height:0.89"><span style="display:block;font-weight:300">I need</span><span style="display:block;font-weight:800">{{ c.word }}</span></span>
+            <span style="font-weight:300;font-size:clamp(17px,1.4vw,19px);line-height:1.4;max-width:380px">{{ c.line }}</span>
+            <span style="display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px"><span>{{ c.cta }}</span><span aria-hidden="true" style="width:36px;height:10px;border-radius:999px;background:currentColor"></span></span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer data-screen-label="Footer" style="background:#000;color:#fff">
+  <div style="max-width:2000px;margin:0 auto;padding:clamp(56px,6vw,88px) clamp(20px,5vw,96px) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:48px">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <img src="assets/logo-white.png" alt="Uprated" style="height:56px;width:auto;display:block;align-self:flex-start">
+      <p style="margin:0;max-width:280px;font-weight:300;font-size:15px;line-height:1.4;color:var(--up-grey-ink-dark)">Stronger brands. Smarter growth. Less friction.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-weight:300;font-size:15px;line-height:1.4">
+      <div style="font-weight:700;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-green);margin-bottom:6px">Bournemouth</div>
+      <span>4 Upper Hinton Rd<br>Bournemouth, BH1 2HH</span>
+      <a href="tel:+441202559887">+44 (0) 1202 559 887</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-weight:300;font-size:15px;line-height:1.4">
+      <div style="font-weight:700;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-green);margin-bottom:6px">New York</div>
+      <span>270 Lafayette Street, Suite 600<br>New York, NY 10012</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-weight:300;font-size:15px">
+      <div style="font-weight:700;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-green);margin-bottom:6px">Uprated</div>
+      <a href="#">Work</a><a href="#">Sectors</a><a href="#">About</a><a href="#">Contact</a>
+      <a href="https://linkedin.com/company/uprated/">LinkedIn</a><a href="https://instagram.com/upratedagency/">Instagram</a>
+    </div>
+  </div>
+  <div style="max-width:2000px;margin:0 auto;padding:24px clamp(20px,5vw,96px) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid var(--up-rule-inverse);font-weight:300;font-size:13px;color:var(--up-grey-500)">
+    <span>Uprated Ltd, registered in England &amp; Wales, 08919869.</span>
+    <span style="display:flex;gap:24px"><a href="#">Privacy</a><a href="#">Cookies</a></span>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;type&quot;,&quot;image&quot;],&quot;default&quot;:&quot;type&quot;,&quot;tsType&quot;:&quot;'type'|'image'&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;servicesLayout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;index&quot;,&quot;list&quot;,&quot;grid&quot;],&quot;default&quot;:&quot;index&quot;,&quot;tsType&quot;:&quot;'index'|'list'|'grid'&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;flowTreatment&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;playful&quot;,&quot;refined&quot;],&quot;default&quot;:&quot;playful&quot;,&quot;tsType&quot;:&quot;'playful'|'refined'&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;strong&quot;,&quot;subtle&quot;,&quot;off&quot;],&quot;default&quot;:&quot;strong&quot;,&quot;tsType&quot;:&quot;'strong'|'subtle'|'off'&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;pillarCtas&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;section&quot;,&quot;item&quot;],&quot;default&quot;:&quot;section&quot;,&quot;tsType&quot;:&quot;'section'|'item'&quot;,&quot;section&quot;:&quot;Pillars&quot;},&quot;heroMedia&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;video&quot;,&quot;flow&quot;],&quot;default&quot;:&quot;video&quot;,&quot;tsType&quot;:&quot;'video'|'flow'&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;stuckSeparator&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;strap&quot;,&quot;sapphire&quot;,&quot;grey&quot;,&quot;rule&quot;],&quot;default&quot;:&quot;strap&quot;,&quot;tsType&quot;:&quot;'strap'|'sapphire'|'grey'|'rule'&quot;,&quot;section&quot;:&quot;Pillars&quot;}}">
+class Component extends DCLogic {
+  currentPage = null;
+  componentDidMount() {
+    this._vid = setInterval(() => {
+      const v = document.querySelector('[data-herovid]');
+      if (!v) return;
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      if (v.paused) v.play().catch(() => {});
+      if (!v.paused) clearInterval(this._vid);
+    }, 300);
+    this._cyc = setInterval(() => {
+      const el = document.querySelector('[data-cycle]');
+      if (!el || (this.props.motion ?? 'strong') === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const words = ["what's next.", 'your launch.', 'your growth.', 'the plan.'];
+      this._ci = ((this._ci || 0) + 1) % words.length;
+      const ease = 'cubic-bezier(.7,0,.2,1)';
+      el.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-105%)', opacity: 0 }], { duration: 420, easing: ease, fill: 'forwards' }).onfinish = () => {
+        el.textContent = words[this._ci];
+        el.animate([{ transform: 'translateY(105%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+      };
+    }, 2600);
+    this._sq = setInterval(() => {
+      const m = document.querySelector('[data-strap]');
+      if (!m || m.children.length < 4 || m.__anim) return;
+      if ((this.props.motion ?? 'strong') === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches) { clearInterval(this._sq); return; }
+      m.__anim = m.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], { duration: 30000, iterations: Infinity });
+    }, 300);
+    this._mq = setInterval(() => {
+      const m = document.querySelector('[data-marquee]');
+      if (!m || m.children.length < 2 || m.__anim) return;
+      const reduce = (this.props.motion ?? 'strong') === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) { clearInterval(this._mq); return; }
+      m.__anim = m.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], { duration: 40000, iterations: Infinity });
+      m.addEventListener('mouseenter', () => m.__anim.pause());
+      m.addEventListener('mouseleave', () => m.__anim.play());
+      clearInterval(this._mq);
+    }, 300);
+    this._onResize = () => this.setState({ vw: innerWidth, ...(innerWidth >= 1000 ? { menu: false } : { mega: false }) });
+    addEventListener('resize', this._onResize);
+    this._hs = () => { if (!this._hraf) this._hraf = requestAnimationFrame(() => { this._hraf = 0; this.hscroll(); }); };
+    this._hsResize = () => { this.hsize(); this.hscroll(); };
+    addEventListener('scroll', this._hs, { passive: true });
+    addEventListener('resize', this._hsResize);
+    setTimeout(this._hsResize, 60); setTimeout(this._hsResize, 800);
+    const vp = document.querySelector('[data-hviewport]');
+    if (vp) vp.addEventListener('scroll', this._hs, { passive: true });
+    this._seen = new WeakSet();
+    this._flowSeen = new WeakSet();
+    this._mode = this.props.motion ?? 'strong';
+    if (this._mode === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this._io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      this._io.unobserve(e.target);
+      (e.target.__play || []).forEach(f => f());
+    }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    this.scan();
+    this._poll = setInterval(() => this.scan(), 400);
+    setTimeout(() => clearInterval(this._poll), 6000);
+    this._onScroll = () => { if (!this._raf) this._raf = requestAnimationFrame(() => { this._raf = 0; this.parallax(); }); };
+    addEventListener('scroll', this._onScroll, { passive: true });
+    this.parallax();
+  }
+  componentWillUnmount() {
+    clearInterval(this._sq);
+    clearInterval(this._vid);
+    clearInterval(this._cyc);
+    removeEventListener('resize', this._onResize);
+    removeEventListener('scroll', this._hs);
+    removeEventListener('resize', this._hsResize);
+    this._io && this._io.disconnect();
+    clearInterval(this._poll);
+    this._onScroll && removeEventListener('scroll', this._onScroll);
+  }
+  componentDidUpdate(pp, ps) {
+    if (!this._io) return;
+    this.scan();
+    if (ps.svc !== this.state.svc) {
+      const p = document.querySelector('[data-svc-panel]');
+      if (p) {
+        const img = p.children[0], txt = p.children[1], s = this._mode === 'subtle' ? 0.5 : 1;
+        img && img.animate([{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 520, easing: 'cubic-bezier(.7,0,.2,1)' });
+        txt && [...txt.children].forEach((c, i) => c.animate([{ opacity: 0, transform: `translateY(${24 * s}px)` }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 60 * i, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
+      }
+    }
+  }
+  prep(el, keyframes, opts) {
+    const a = el.animate(keyframes, { fill: 'both', easing: 'cubic-bezier(.2,.7,.2,1)', ...opts });
+    a.pause(); a.currentTime = 0;
+    a.onfinish = () => a.cancel();
+    return () => a.play();
+  }
+  observe(host, plays) {
+    host.__play = plays;
+    this._io.observe(host);
+  }
+  scan() {
+    const s = this._mode === 'subtle' ? 0.45 : 1;
+    document.querySelectorAll('[data-anim]').forEach(el => {
+      if (this._seen.has(el)) return;
+      const t = el.dataset.anim;
+      if (t === 'stagger' && !el.children.length) return;
+      this._seen.add(el);
+      if (t === 'up') this.observe(el, [this.prep(el, [{ opacity: 0, transform: `translateY(${56 * s}px)` }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 120 })]);
+      if (t === 'lines') this.observe(el, [...el.children].map((c, i) => this.prep(c, [
+        { clipPath: 'inset(0 0 100% 0)', transform: `translateY(${0.6 * s}em) skewY(${4 * s}deg)`, opacity: 0 },
+        { clipPath: 'inset(0 0 -20% 0)', transform: 'none', opacity: 1 }], { duration: 1100, delay: 140 * i, easing: 'cubic-bezier(.16,1,.3,1)' })));
+      if (t === 'stagger') this.observe(el, [...el.children].map((c, i) => this.prep(c, [{ opacity: 0, transform: `translateY(${70 * s}px)` }, { opacity: 1, transform: 'none' }], { duration: 850, delay: 90 * i })));
+      if (t === 'wipe') this.observe(el, [this.prep(el, [{ clipPath: 'inset(100% 0 0 0)', transform: `scale(${1 + 0.12 * s})` }, { clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: 1400, easing: 'cubic-bezier(.7,0,.2,1)' })]);
+    });
+    document.querySelectorAll('[data-count]').forEach(el => {
+      if (this._seen.has(el) || !el.textContent) return;
+      this._seen.add(el);
+      const orig = el.textContent, m = orig.match(/^([^\d]*)([\d.]+)(.*)$/);
+      if (!m) return;
+      const target = parseFloat(m[2]), dec = (m[2].split('.')[1] || '').length;
+      el.textContent = m[1] + (0).toFixed(dec) + m[3];
+      this.observe(el, [() => {
+        const t0 = performance.now(), d = 1600;
+        const step = now => {
+          const p = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - p, 4);
+          el.textContent = p < 1 ? m[1] + (target * e).toFixed(dec) + m[3] : orig;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }]);
+    });
+    document.querySelectorAll('[data-flow] path').forEach(p => {
+      if (this._flowSeen.has(p)) return;
+      this._flowSeen.add(p);
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = len;
+      p.style.strokeDashoffset = len;
+      const host = p.closest('[data-flow]');
+      this.observe(host, [() => p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: this._mode === 'subtle' ? 2600 : 3200, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' })]);
+    });
+  }
+  hsize() {
+    const sec = document.querySelector('[data-hscroll]'), tr = document.querySelector('[data-htrack]');
+    if (!sec || !tr) return;
+    if (innerWidth < 1000) { sec.style.height = ''; tr.style.transform = ''; return; }
+    const dist = Math.max(0, tr.scrollWidth - innerWidth);
+    this._hdist = dist;
+    sec.style.height = (innerHeight + dist) + 'px';
+  }
+  hscroll() {
+    const sec = document.querySelector('[data-hscroll]'), tr = document.querySelector('[data-htrack]'), vp = document.querySelector('[data-hviewport]');
+    if (!sec || !tr) return;
+    const desk = innerWidth >= 1000, reduce = (this.props.motion ?? 'strong') === 'off';
+    let p;
+    if (desk) {
+      const r = sec.getBoundingClientRect(), dist = this._hdist || 0;
+      p = dist ? Math.min(1, Math.max(0, -r.top / dist)) : 0;
+      tr.style.transform = 'translate3d(' + (-p * dist).toFixed(1) + 'px,0,0)';
+    } else {
+      const max = vp ? vp.scrollWidth - vp.clientWidth : 0;
+      p = max ? vp.scrollLeft / max : 0;
+    }
+    const cards = [...tr.querySelectorAll('[data-hcard]')], n = cards.length - 1;
+    const bar = document.querySelector('[data-hbar]'), cnt = document.querySelector('[data-hcount]');
+    if (bar) bar.style.transform = 'scaleX(' + Math.max(1 / n, Math.min(1, (p * (n - 1) + 1) / n)).toFixed(3) + ')';
+    if (cnt) cnt.textContent = String(Math.min(n, Math.round(p * (n - 1)) + 1)).padStart(2, '0');
+    if (reduce) return;
+    const vw = innerWidth, s = (this.props.motion ?? 'strong') === 'subtle' ? 0.5 : 1;
+    cards.forEach(c => {
+      const b = c.getBoundingClientRect(), center = Math.max(-1, Math.min(1, (b.left + b.width / 2 - vw / 2) / vw));
+      const img = c.querySelector('[data-himg]'), txt = c.querySelector('[data-htext]');
+      if (img) img.style.transform = 'translate3d(' + (-center * 5 * s).toFixed(2) + '%,0,0) scale(' + (1 + Math.min(0.12, Math.abs(center) * 0.12) * s).toFixed(3) + ')';
+      if (txt) { const k = Math.min(1, Math.max(0, 1 - (b.left - vw * 0.35) / (vw * 0.5))); txt.style.opacity = desk ? k.toFixed(2) : 1; txt.style.transform = desk ? 'translate3d(' + ((1 - k) * 80 * s).toFixed(1) + 'px,0,0)' : ''; }
+    });
+  }
+  parallax() {
+    const vhh = innerHeight, sm = this._mode === 'subtle' ? 0.5 : 1;
+    document.querySelectorAll('[data-pill]').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vhh + 200) return;
+      const p = Math.max(0, Math.min(1, (vhh * 0.95 - r.top) / (vhh * 0.55)));
+      el.style.width = (0.3 + 1.9 * (1 - Math.pow(1 - p, 3))).toFixed(3) + 'em';
+    });
+    const vh = innerHeight, k = this._mode === 'subtle' ? 0.06 : 0.16;
+    document.querySelectorAll('[data-flow] svg').forEach(svg => {
+      const r = svg.parentElement.parentElement.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const c = r.top + r.height / 2 - vh / 2;
+      svg.style.translate = `0 ${(-c * k).toFixed(1)}px`;
+      svg.style.rotate = `${(c * k * 0.02).toFixed(2)}deg`;
+    });
+  }
+  extra(n) {
+    const d = {
+      '01': ['Ready to trade', 'from day one.', ['Store configuration', 'Payments, shipping & tax', 'Products & collections', 'Launch checklist & training']],
+      '02': ['Your brand,', 'not a template.', ['UX & journey mapping', 'Custom theme design', 'Online Store 2.0 build', 'Editable section library']],
+      '03': ['Move platforms,', 'keep momentum.', ['Product, customer & order data', 'URL mapping & redirects', 'SEO protection', 'Parallel testing before switch']],
+      '04': ['When the app store', 'runs out.', ['Private & custom apps', 'Checkout extensions', 'Shopify Functions', 'Admin tools for your team']],
+      '05': ['One stack,', 'no re-keying.', ['ERP & PIM', 'CRM & email', '3PL & fulfilment', 'Subscriptions & loyalty']],
+      '06': ['Found, then', 'bought from.', ['Technical SEO audit', 'Content & collections strategy', 'Conversion research', 'Structured A/B testing']],
+      '07': ['Faster pages', 'sell more.', ['Core Web Vitals audit', 'App & script clean-up', 'Image & code optimisation', 'Ongoing monitoring']],
+      '08': ['Launch is the', 'start line.', ['Paid social & search', 'Email & SMS with Klaviyo', 'Ongoing development', 'Monthly reporting']]
+    }[n] || ['', '', []];
+    return { outcomeBold: d[0], outcomeLight: d[1], includes: d[2].map((t, i) => ({ k: String(i + 1).padStart(2, '0'), t })) };
+  }
+  decorate(list) {
+    const cur = this.state.svc;
+    const out = list.map((x, i) => {
+      const on = i === cur;
+      return { ...x, on, rows: on ? '1fr' : '0fr', bodyOpacity: on ? 1 : 0, numColor: on ? 'var(--up-green)' : '#fff', dotBg: on ? 'var(--up-green)' : 'rgba(255,255,255,.16)', iconInk: on ? '#000' : '#fff', vScale: on ? 0 : 1, tagList: x.tags.split(' · '), ...this.extra(x.n), toggle: () => this.setState(st => ({ svc: st.svc === i ? -1 : i })) };
+    });
+    const a = out[cur] || out[0];
+    this._active = a;
+    return out;
+  }
+  state = { open: 0, need: 0, svc: 0, mega: false, menu: false, mobGroup: -1, vw: typeof window !== 'undefined' ? window.innerWidth : 1440 };
+  renderVals() {
+    const hero = this.props.heroStyle ?? 'type';
+    const layout = this.props.servicesLayout ?? 'index';
+    const flow = this.props.flowTreatment ?? 'playful';
+    const faqs = [
+      { q: 'How long does a Shopify build take?', a: 'A focused launch is typically weeks, a full replatform a few months. We give you a fixed timeline after discovery, not before.' },
+      { q: 'Do you work with Shopify Plus?', a: 'Yes. Plus, headless and standard Shopify. We recommend what the business needs, not the biggest licence.' },
+      { q: 'Can you migrate our existing store?', a: 'We move products, customers, orders and URLs from Magento, WooCommerce, BigCommerce and custom platforms, with redirects mapped so rankings hold.' },
+      { q: 'Will our team be able to run it?', a: 'That is the point. Every build ships with a flexible section library, training and documentation, so you are not waiting on us to change a banner.' },
+      { q: 'Do you only build, or grow it too?', a: 'Both. SEO, CRO, paid media and email sit in the same team as the developers, so launch is the start line, not the finish.' }
+    ].map((f, i) => ({ ...f, open: this.state.open === i, closed: this.state.open !== i, toggle: () => this.setState(s => ({ open: s.open === i ? -1 : i })) }));
+    const desk = this.state.vw >= 1000, mega = desk && this.state.mega, menu = !desk && this.state.menu;
+    const navGroups = [
+      ['Brand Strategy & Insight', ['Brand Strategy', 'Google Analytics Consultancy']],
+      ['Performance Marketing', ['Paid Search', 'Paid Social', 'SEO & AEO', 'Email Marketing']],
+      ['Social, Influencer & Content', ['Organic Social', 'Influencer Marketing']],
+      ['Shopify & E-Commerce', ['Shopify & E-Commerce', 'Design & UX', 'CRO']]
+    ].map(([title, links], i) => {
+      const open = this.state.mobGroup === i;
+      return { n: String(i + 1).padStart(2, '0'), title, open, vScale: open ? 0 : 1, toggle: () => this.setState(s => ({ mobGroup: s.mobGroup === i ? -1 : i })),
+        links: links.map(label => { const current = label === this.currentPage; return { label, current, href: label === 'Shopify & E-Commerce' ? 'Shopify.dc.html' : '#', weight: current ? 700 : 300, color: current ? 'var(--up-green)' : '#fff', megaColor: current ? 'var(--up-sapphire)' : '#000' }; }) };
+    });
+    const L = (label) => ({ label, href: label === 'Shopify & E-Commerce' ? 'Shopify.dc.html' : '#' });
+    const home = {
+      clients: (() => {
+        const marks = [
+          { mw: '31px', mh: '31px', mr: '999px', mbg: '#000', mring: 'none', mrot: '0deg' },
+          { mw: '28px', mh: '28px', mr: '0px', mbg: '#000', mring: 'none', mrot: '45deg' },
+          { mw: '31px', mh: '31px', mr: '999px', mbg: 'transparent', mring: 'inset 0 0 0 5px #000', mrot: '0deg' },
+          { mw: '39px', mh: '17px', mr: '999px', mbg: '#000', mring: 'none', mrot: '0deg' },
+          { mw: '31px', mh: '15px', mr: '22px 22px 0 0', mbg: '#000', mring: 'none', mrot: '0deg' },
+          { mw: '0px', mh: '0px', mr: '0px', mbg: 'transparent', mring: 'none', mrot: '0deg' }
+        ];
+        const type = [
+          { font: 'var(--up-font-display)', w: 800, tt: 'uppercase', ls: '0', fs: '27px' },
+          { font: 'Georgia, serif', w: 400, tt: 'none', ls: '0', fs: '31px' },
+          { font: 'var(--up-font-text)', w: 300, tt: 'uppercase', ls: '0.22em', fs: '20px' },
+          { font: 'var(--up-font-display)', w: 800, tt: 'lowercase', ls: '0', fs: '31px' },
+          { font: 'Georgia, serif', w: 700, tt: 'uppercase', ls: '0.08em', fs: '22px' },
+          { font: 'var(--up-font-text)', w: 700, tt: 'none', ls: '0', fs: '28px' }
+        ];
+        return ['Osprey Packs', 'Hydro Flask', "Barry's", 'Revlon', 'Sam Edelman', 'Curlsmith', 'OXO', 'Homepride', 'Brakeburn', 'ASC', 'Bents', 'Crowdfunder']
+          .map((name, i) => ({ name, ...marks[(i * 5) % 6], ...type[i % 6] }));
+      })(),
+      pillars: [
+        { n: '01', title: 'Brand Strategy & Insight', body: 'We help brands find their footing before they sprint. Clear positioning and sharp insight, so your team knows where it is going and why.', links: ['Brand Strategy', 'Google Analytics Consultancy'].map(L) },
+        { n: '02', title: 'Performance Marketing', body: 'Full-funnel paid strategy across search, social and shopping. Creative that earns attention, measured with precision.', links: ['Paid Search', 'Paid Social', 'SEO & AEO', 'Email Marketing'].map(L) },
+        { n: '03', title: 'Social, Influencer & Content', body: 'Build your audience, beautifully. Organic social and creator partnerships tied to outcomes, not vanity metrics.', links: ['Organic Social', 'Influencer Marketing'].map(L) },
+        { n: '04', title: 'Shopify & E-Commerce', body: 'Your website is where story meets conversion. Digital homes that feel like your brand and are built to perform.', links: ['Shopify & E-Commerce', 'Design & UX', 'CRO'].map(L) }
+      ],
+      work: [
+        { n: '01', id: 'work-osprey', client: 'Osprey Packs', tag: 'Social · Influencer · Content', body: 'Influencer, social and content strategy across TikTok and Instagram.', hint: 'Osprey Packs: campaign or creator content' },
+        { n: '02', id: 'work-hydroflask', client: 'Hydro Flask', tag: 'Influencer · Social', body: 'Growing the brand through influencer, content and social strategy.', hint: 'Hydro Flask: product in context' },
+        { n: '03', id: 'work-barrys', client: "Barry's Bootcamp", tag: 'Paid media', body: 'Geo-targeted paid media driving studio footfall worldwide.', hint: "Barry's Bootcamp: studio or campaign still" },
+        { n: '04', id: 'work-revlon', client: 'Revlon', tag: 'Social · Influencer', body: 'Social strategy and influencer partnerships for an iconic beauty brand.', hint: 'Revlon: campaign still' },
+        { n: '05', id: 'work-msp', client: 'MSP Capital', tag: 'Web design · UX', body: 'Fewer pages, and a shorter route to an enquiry.', hint: 'MSP Capital: new website on device' },
+        { n: '06', id: 'work-lotus', client: 'Lotus Belle', tag: 'Paid media · Web', body: 'Paid media and web foundations for B2B and DTC expansion into North America.', hint: 'Lotus Belle: product in a real outdoor setting' }
+      ],
+      loop: [
+        { n: '01', a: 'Strategy', b: 'sharpens creative.' },
+        { n: '02', a: 'Creative', b: 'fuels performance.' },
+        { n: '03', a: 'Performance', b: 'informs strategy.' }
+      ]
+    };
+    const cta = this.props.pillarCtas ?? 'section';
+    const stuck = [
+      ['Direction', 'Too many channels and no clear plan?', 'From scattered activity', 'to strategic direction', 'We look across every channel and tell you what to do now, next and later.', 'Maturity Scorecard'],
+      ['Performance', 'Numbers dropped and nobody can say why?', 'From underperformance', 'to measurable growth', 'We diagnose across channels, from tracking to migrations to ROAS, and fix what is actually broken.', '[Revenue Leak Report]'],
+      ['Momentum', 'Stretched team, stretched budget?', 'From stretched resource', 'to sustained momentum', 'Specialists in every channel without hiring for each, so more of your budget goes into testing and growth.', '[Free consultation]'],
+      ['Ambition', 'A big target and no route to it?', 'From target', 'to reality', 'We turn business targets into channel plans, with a forecast you can take to your board.', '[Growth forecast]'],
+      ['Foresight', 'Always a step behind the next big thing?', 'From reactive', 'to proactive', 'AI search, new channels, new platforms: we bring them to you before your boss asks.', '[AI Readiness Check]']
+    ].map(([label, q, from, to, body, offer], i) => ({ n: String(i + 1).padStart(2, '0'), label, q, from, to, body, offer }));
+    const hv = (this.props.heroMedia ?? 'video') === 'video';
+    const sep = this.props.stuckSeparator ?? 'strap', sph = sep === 'sapphire', gry = sep === 'grey';
+    const stuckTheme = sph ? { stuckBg: 'var(--up-sapphire)', stuckInk: '#fff', stuckAccent: '#fff', stuckLabel: '#fff', stuckMuted: '#fff', stuckRule: '#fff', stuckRow: 'rgba(255,255,255,.35)', stuckBtn: 'solid' }
+      : { stuckBg: gry ? 'var(--up-grey-100)' : '#fff', stuckInk: '#000', stuckAccent: 'var(--up-sapphire)', stuckLabel: gry ? '#000' : 'var(--up-sapphire)', stuckMuted: gry ? 'var(--up-grey-700)' : 'var(--up-grey-600)', stuckRule: '#111', stuckRow: gry ? '#CFCFCF' : 'var(--up-grey-300)', stuckBtn: 'sapphire' };
+    return {
+      ...home,
+      ...stuckTheme, sepStrap: sep === 'strap', sepRule: sep === 'rule', strapItems: [0, 1, 2, 3].map(k => ({ k })),
+      heroVideo: hv, heroFlow: !hv, heroMinH: hv ? 'min(100vh, 1000px)' : '0px',
+      introCols: desk ? 'minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr)' : '1fr 1fr', introTextOrder: desk ? 0 : -1, introTextCol: desk ? 'auto' : '1 / -1',
+      choices: [
+        { word: 'clarity.', line: 'Strategy, insight and a plan your board can get behind.', cta: 'Start with strategy' },
+        { word: 'momentum.', line: 'Performance, content and growth, moving now.', cta: 'Start growing' }
+      ],
+      stuck, perItemCta: cta === 'item', sectionCta: cta !== 'item',
+      goScorecard: () => { location.hash = 'scorecard'; },
+      workTotal: String(home.work.length).padStart(2, '0'),
+      workPos: desk ? 'sticky' : 'relative', workStickyH: desk ? '100vh' : 'auto', workOverflow: desk ? 'hidden' : 'auto',
+      workCardMinH: desk ? '0px' : '72vh', workCardW: desk ? 'min(72vw, 1180px)' : '84vw', workEndW: desk ? 'min(34vw, 520px)' : '70vw',
+      isDesktop: desk, isMobile: !desk, megaOpen: mega, megaVisible: mega, menuOpen: menu, mobileMenuVisible: menu, navGroups,
+      servicesColor: mega ? 'var(--up-sapphire)' : 'inherit', navBg: mega ? '#fff' : '#000', navInk: mega ? '#000' : '#fff', logoWhiteOp: mega ? 0 : 1, logoBlackOp: mega ? 1 : 0,
+      megaHidden: !mega, megaOpacity: mega ? 1 : 0, megaVis: mega ? 'visible' : 'hidden', megaVisDelay: mega ? '0s' : '420ms', megaClip: mega ? '0%' : '100%', megaY: mega ? '0px' : '-12px', megaPE: mega ? 'auto' : 'none', chevY: mega ? '2px' : '-2px', chevRot: mega ? '225deg' : '45deg',
+      menuLabel: menu ? 'Close' : 'Menu', barTop: menu ? '6px' : '0px', barBot: menu ? '6px' : '12px', barRotA: menu ? '45deg' : '0deg', barRotB: menu ? '-45deg' : '0deg',
+      openMega: () => { if (!this.state.mega) this.setState({ mega: true }); }, closeMega: () => { if (this.state.mega) this.setState({ mega: false }); },
+      toggleMega: () => this.setState(s => ({ mega: !s.mega })), toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
+      heroIsType: hero === 'type', heroIsImage: hero === 'image',
+      servicesIsIndex: layout === 'index', servicesIsClassic: layout !== 'index', servicesIsList: layout === 'list', servicesIsGrid: layout === 'grid',
+      flowOpacity: flow === 'refined' ? 0.3 : 1,
+            services: this.decorate([
+        { n: '01', title: 'Store setup & build', body: 'Get trading fast, without the shortcuts that cost you later. Everything set up the way a growing business needs it, not the way a template assumes.', tags: 'Configuration · Product setup · Launch' },
+        { n: '02', title: 'Theme design & development', body: 'Your store is often the first real conversation a customer has with your brand. We design it to feel like you, and build it so your team can change it without calling us.', tags: 'UX · Custom themes · Shopify Plus' },
+        { n: '03', title: 'Migration & replatforming', body: 'Replatforming is where most brands lose momentum. We plan the move so traffic, customers and revenue come with you, and nobody notices the switch except you.', tags: 'Data migration · Redirects · SEO protection' },
+        { n: '04', title: 'Custom app development', body: 'Some of the best ideas don\'t fit an off-the-shelf app. When the standard tools stop short, we build the feature your customers or your team actually need.', tags: 'Private apps · Checkout extensibility' },
+        { n: '05', title: 'Integrations', body: 'When systems don\'t talk, people end up copying data between them. We connect the tools behind your store so orders, stock and customers stay in sync on their own.', tags: 'ERP · PIM · CRM · 3PL' },
+        { n: '06', title: 'SEO & conversion', body: 'Traffic is only half the job. We make sure the right people find you, then remove the friction between arriving and buying.', tags: 'Technical SEO · CRO · A/B testing' },
+        { n: '07', title: 'Speed & performance', body: 'Every second of load time costs sales, and most slow stores got that way one app at a time. We find what\'s dragging and take it out.', tags: 'Core Web Vitals · App audit' },
+        { n: '08', title: 'Growth & support', body: 'Launch is the start line. The same team that built your store keeps driving traffic, testing and improving it, so it gets better every month.', tags: 'Paid social & search · Klaviyo · Retainers' }
+      ]),
+      active: this._active,
+      audiences: [
+        { title: 'Launching', body: 'New brands who want to start on the right platform, the right way, with growth planned in from day one.' },
+        { title: 'Replatforming', body: 'Established brands moving to Shopify who cannot afford to lose momentum, rankings or revenue.' },
+        { title: 'Scaling', body: 'Brands already on Shopify who have outgrown their theme, their apps or their agency.' }
+      ],
+      phases: [
+        { n: '01', title: 'Discover', body: 'Commercial goals, customers, data. We agree what success looks like before anything is designed.' },
+        { n: '02', title: 'Design', body: 'Journeys, wireframes and a storefront in your brand, signed off screen by screen.' },
+        { n: '03', title: 'Build', body: 'Development, integrations and migration, tested on real devices and real data.' },
+        { n: '04', title: 'Launch', body: 'A planned go-live with redirects, tracking and a team watching the numbers.' },
+        { n: '05', title: 'Grow', body: 'Testing, SEO and paid media, feeding what we learn back into the store.' }
+      ],
+      pains: ['Slow pages', 'Apps stacked on apps', 'A theme nobody dares touch', 'An agency that went quiet after launch'].map((t, i) => ({ k: String(i + 1).padStart(2, '0'), t })),
+      stories: [
+        { id: 'story-1', route: 'Magento to Shopify', client: 'LABELZONE', body: 'Thousands of ranking URLs moved cleanly, on a faster storefront.', value: '0', label: 'Rankings lost' },
+        { id: 'story-2', route: 'Redesign & CRO', client: 'Brakeburn', body: 'Off a fragile plugin stack, with email rebuilt around repeat purchase.', value: '+41%', label: 'Repeat revenue' },
+        { id: 'story-3', route: 'New Shopify Plus build', client: 'lotus belle', body: 'A design-led launch with paid social planned in from week one.', value: '3.2x', label: 'Return on ad spend' }
+      ],
+      logos: [1,2,3,4,5,6].map(i => ({ id: 'logo-' + i })),
+      needs: ['A new store', 'A redesign', 'A migration', 'Growth', 'Something else'].map((label, i) => ({ label, variant: this.state.need === i ? 'solid' : 'outline', pick: () => this.setState({ need: i }) })),
+      models: [
+        { kind: 'Project', title: 'Launch', body: 'A new store, done properly, ready to trade.', items: ['Discovery & strategy', 'Theme design & build', 'Core app setup', 'Launch plan & training'], variant: 'outline' },
+        { kind: 'Project', title: 'Rebuild', body: 'Replatform or redesign without losing momentum.', items: ['Full migration', 'Custom design & development', 'Integrations', 'SEO protection'], variant: 'sapphire' },
+        { kind: 'Retainer', title: 'Grow', body: 'A monthly team for the store you already have.', items: ['CRO & testing', 'SEO & content', 'Paid media & email', 'Ongoing development'], variant: 'outline' }
+      ],
+      faqs
+    };
+  }
+}
+</script>
+</body>
+</html>

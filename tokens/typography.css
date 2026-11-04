@@ -1,0 +1,34 @@
+:root {
+  --up-font-display: 'Gilroy', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --up-font-text: 'Gilroy', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --up-font-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  /* Cuts: ExtraBold for display, Light for body, Medium for caps labels.
+     Light at label sizes with wide tracking is too fragile to read. */
+  --up-weight-display: 800;
+  --up-weight-text: 300;
+  --up-weight-label: 700; /* Bold cut — Light was too fragile at caps/tracked sizes */
+  --up-weight-action: 700; /* buttons — Bold cut */
+
+  /* Tracking is 0 on display type — never negative. Wide tracking on caps labels only. */
+  --up-track-display: 0; /* @kind other */
+  --up-track-label: 0.2em;
+  --up-track-label-tight: 0.14em;
+  --up-track-action: 0.01em; /* buttons are sentence case — caps tracking would be wrong */
+
+  /* Leading: tight, not cramped (94pt type / 84pt leading = 0.89) */
+  --up-leading-display: 0.89;
+  --up-leading-body: 1.35;
+
+  /* Deck scale, 1920x1080 */
+  --up-size-hero: 170px;
+  --up-size-display: 150px;
+  --up-size-title: 96px;
+  --up-size-title-sm: 84px;
+  --up-size-subhead: 44px;
+  --up-size-lead: 34px;
+  --up-size-body: 30px;
+  --up-size-body-sm: 26px;
+  --up-size-label: 24px;
+  --up-size-ghost-numeral: 420px;
+}

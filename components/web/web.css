@@ -1,0 +1,20 @@
+/* Uprated Web layer: the few rules inline styles can't express (hover, focus, loops).
+   Layouts follow the live site: auto-fit grids plus innerWidth checks at 1000 / 1100 / 1200 / 640. */
+.upw-container{box-sizing:border-box;width:100%;max-width:var(--up-container-web);margin-left:auto;margin-right:auto;padding-left:var(--up-gutter-web);padding-right:var(--up-gutter-web)}
+.upw-section{padding-top:var(--up-section-pad);padding-bottom:var(--up-section-pad)}
+
+.upw-pill-link{transition:transform 120ms ease}
+.upw-pill-link:hover{transform:translateY(-1px)}
+.upw-pill-link:focus-visible{outline:3px solid var(--upw-focus,currentColor);outline-offset:4px}
+.upw-arrow{transition:transform 260ms var(--up-ease-out)}
+.upw-pill-link:hover .upw-arrow{transform:translateX(4px)}
+.upw-crumb:hover{color:var(--up-green) !important}
+.upw-choice{transition:background-color 320ms ease,color 320ms ease}
+.upw-choice:hover{background:#000 !important;color:var(--up-green) !important}
+.upw-choice:focus-visible{outline:3px solid #000;outline-offset:4px}
+
+@keyframes upw-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.upw-loop{animation:upw-marquee var(--up-dur-marquee) linear infinite}
+.upw-marquee:hover .upw-loop{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.upw-loop{animation:none !important}}
+[data-motion="off"] .upw-loop{animation:none !important}

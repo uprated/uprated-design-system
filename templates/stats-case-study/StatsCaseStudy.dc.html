@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Stats Case Study" description="Big-figure stat row with case-study framing" -->
+<helmet>
+<script src="../image-slot.js"></script>
+
+<style>
+  @font-face { font-family: 'Gilroy'; src: url('../fonts/Gilroy-ExtraBold.otf') format('opentype'); font-weight: 800; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Gilroy'; src: url('../fonts/Gilroy-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Gilroy'; src: url('../fonts/Gilroy-Light.otf') format('opentype'); font-weight: 300; font-style: normal; font-display: swap; }
+  body { margin: 0; background: #000; }
+  a { color: #A6FE5A; text-decoration: none; }
+  a:hover { color: #5F5EF5; }
+</style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="../deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+
+<section data-label="09 Stats Case Study" data-speaker-notes="TEMPLATE — Stats case study — 3 figures + image band" style="background:#000;color:#fff;font-family:'Gilroy','Helvetica Neue',Helvetica,Arial,sans-serif;overflow:hidden">
+  <div style="position:absolute;right:0;top:0;bottom:0;width:620px">
+    <image-slot id="hb-case-lotusbelle" shape="rect" fit="cover" placeholder="Stock: luxury glamping bell tent at a campsite, golden hour, styled interior"></image-slot>
+  </div>
+  <div style="position:absolute;top:56px;left:96px;right:716px;display:flex;justify-content:flex-end;font-size:24px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#8a8a8a"><span>Case study</span></div>
+  <h2 style="position:absolute;left:96px;top:180px;margin:0;font-size:84px;line-height:.89;letter-spacing:0;font-weight:800;text-transform:uppercase;width:1050px">New websites for a <span style="font-weight:300">DTC expansion</span> into North America</h2>
+  <p style="position:absolute;left:96px;top:440px;margin:0;font-size:30px;line-height:1.4;font-weight:300;color:#b8b8b8;width:1050px">New sites moved Lotus Belle forward in the US, paired with highly targeted paid media and SEO activity.</p>
+  <div style="position:absolute;left:96px;right:716px;bottom:190px;display:grid;grid-template-columns:repeat(3,1fr);gap:60px;border-top:1px solid #333;padding-top:44px">
+    <div>
+      <div style="font-size:96px;line-height:1;font-weight:800;letter-spacing:0;color:#A6FE5A">+200</div>
+      <div style="margin-top:20px;font-size:26px;letter-spacing:.14em;text-transform:uppercase">B2B leads</div>
+      <p style="margin:16px 0 0;font-size:26px;line-height:1.35;font-weight:300;color:#b8b8b8">In-market operators reached through lead gen ads.</p>
+    </div>
+    <div>
+      <div style="font-size:96px;line-height:1;font-weight:800;letter-spacing:0;color:#A6FE5A">+3.3%</div>
+      <div style="margin-top:20px;font-size:26px;letter-spacing:.14em;text-transform:uppercase">Conversion lift</div>
+      <p style="margin:16px 0 0;font-size:26px;line-height:1.35;font-weight:300;color:#b8b8b8">0.6% to 2% in three months, ahead of sector norms.</p>
+    </div>
+    <div>
+      <div style="font-size:96px;line-height:1;font-weight:800;letter-spacing:0;color:#A6FE5A">$6</div>
+      <div style="margin-top:20px;font-size:26px;letter-spacing:.14em;text-transform:uppercase">Cost per lead</div>
+      <p style="margin:16px 0 0;font-size:26px;line-height:1.35;font-weight:300;color:#b8b8b8">Tight geo-targeting kept quality high and cost low.</p>
+    </div>
+  </div>
+  <img src="../logo-white.png" alt="Uprated" style="position:absolute;left:96px;bottom:48px;height:92px;width:auto;display:block" />
+</section>
+
+</x-import>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Image and Text" description="Large image with supporting caption block" -->
+<helmet>
+<script src="../image-slot.js"></script>
+
+<style>
+  @font-face { font-family: 'Gilroy'; src: url('../fonts/Gilroy-ExtraBold.otf') format('opentype'); font-weight: 800; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Gilroy'; src: url('../fonts/Gilroy-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Gilroy'; src: url('../fonts/Gilroy-Light.otf') format('opentype'); font-weight: 300; font-style: normal; font-display: swap; }
+  body { margin: 0; background: #000; }
+  a { color: #A6FE5A; text-decoration: none; }
+  a:hover { color: #5F5EF5; }
+</style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="../deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+
+<section data-label="07 Image and Text" data-speaker-notes="TEMPLATE — Image + text — full-bleed image with copy panel" style="background:#000;color:#fff;font-family:'Gilroy','Helvetica Neue',Helvetica,Arial,sans-serif;overflow:hidden">
+  <div style="position:absolute;left:760px;top:0;bottom:0;right:0">
+    <image-slot id="hb-edge-to-edge" shape="rect" fit="cover" placeholder="AI image: interior of a grand Victorian glasshouse, cast-iron ribs, palms, shafts of light"></image-slot>
+  </div>
+  <div style="position:absolute;top:56px;left:96px;right:96px;display:flex;justify-content:flex-end;font-size:24px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#fff"><span>03 — Creative direction</span></div>
+  <div style="position:absolute;left:96px;top:300px;width:560px">
+    <h2 style="margin:0;font-size:104px;line-height:.89;letter-spacing:0;font-weight:800;text-transform:uppercase">Edge to edge <span style="font-weight:300">immersion</span></h2>
+    <p style="margin:40px 0 0;font-size:30px;line-height:1.4;font-weight:300;color:#b8b8b8">Full-width imagery and video carry the product in adjacent luxury sectors. Space, scale and quiet typography do the selling.</p>
+  </div>
+  <img src="../logo-white.png" alt="Uprated" style="position:absolute;left:96px;bottom:48px;height:92px;width:auto;display:block" />
+</section>
+
+</x-import>
+</x-dc>
+</body>
+</html>

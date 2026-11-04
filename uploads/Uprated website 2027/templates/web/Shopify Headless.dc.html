@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../../tokens/fonts.css">
+<link rel="stylesheet" href="../../tokens/colors.css">
+<link rel="stylesheet" href="../../tokens/typography.css">
+<link rel="stylesheet" href="../../tokens/layout.css">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+body{margin:0;background:#000;font-family:var(--up-font-text);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.7}
+</style>
+</helmet>
+
+<div style="background:#fff;color:#000;font-family:var(--up-font-text);overflow-x:clip">
+
+<header data-screen-label="Nav" onMouseLeave="{{ closeMega }}" style="position:sticky;top:0;z-index:50;background:{{ navBg }};color:{{ navInk }};transition:background-color 380ms ease, color 380ms ease">
+  <div style="max-width:2000px;margin:0 auto;padding:16px clamp(20px,5vw,96px);display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <a href="Home.dc.html" style="position:relative;display:block;flex:none">
+      <img src="assets/logo-white.png" alt="Uprated" style="height:clamp(48px,5vw,80px);width:auto;display:block;opacity:{{ logoWhiteOp }};transition:opacity 380ms ease">
+      <img src="assets/logo-black.png" alt="" aria-hidden="true" style="position:absolute;left:0;top:0;height:clamp(48px,5vw,80px);width:auto;display:block;opacity:{{ logoBlackOp }};transition:opacity 380ms ease">
+    </a>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;align-items:center;gap:clamp(24px,3vw,48px);font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase">
+        <button type="button" onMouseEnter="{{ openMega }}" onClick="{{ toggleMega }}" aria-expanded="{{ megaOpen }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 0;color:{{ servicesColor }};transition:color 380ms ease">
+          <span>Services</span>
+          <span style="width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY({{ chevY }}) rotate({{ chevRot }});transition:transform 200ms ease"></span>
+        </button>
+        <a href="#" onMouseEnter="{{ closeMega }}" style="padding:12px 0">Work</a>
+        <a href="#" onMouseEnter="{{ closeMega }}" style="padding:12px 0">Sectors</a>
+        <a href="#" onMouseEnter="{{ closeMega }}" style="padding:12px 0">About</a>
+      </nav>
+      <a href="#enquire" onMouseEnter="{{ closeMega }}" style="opacity:1;flex:none"><x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.Button" variant="primary" size="sm" hint-size="120px,38px">Let's chat</x-import></a>
+    </sc-if>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:44px;font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase">
+        <span>{{ menuLabel }}</span>
+        <span style="position:relative;width:26px;height:14px">
+          <span style="position:absolute;left:0;right:0;top:{{ barTop }};height:2px;background:var(--up-green);transform:rotate({{ barRotA }});transition:all 220ms ease"></span>
+          <span style="position:absolute;left:0;right:0;top:{{ barBot }};height:2px;background:var(--up-green);transform:rotate({{ barRotB }});transition:all 220ms ease"></span>
+        </span>
+      </button>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+    <div aria-hidden="{{ megaHidden }}" style="position:absolute;left:0;right:0;top:calc(100% - 1px);padding-top:1px;background:{{ navBg }};color:#000;clip-path:inset(0 0 {{ megaClip }} 0);visibility:{{ megaVis }};pointer-events:{{ megaPE }};transition:background-color 380ms ease, clip-path 420ms cubic-bezier(.2,.7,.2,1), visibility 0s linear {{ megaVisDelay }}">
+      <div style="opacity:{{ megaOpacity }};transform:translateY({{ megaY }});transition:opacity 320ms ease, transform 420ms cubic-bezier(.2,.7,.2,1);max-width:2000px;margin:0 auto;padding:clamp(40px,4vw,64px) clamp(20px,5vw,96px) clamp(40px,4vw,56px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0">
+        <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:22px;padding:0 clamp(16px,2vw,32px)">
+            <a href="#" style="font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;font-size:clamp(20px,1.7vw,26px);line-height:0.95;color:#000;text-wrap:balance">{{ g.title }}</a>
+            <div style="display:flex;flex-direction:column">
+              <sc-for list="{{ g.links }}" as="l" hint-placeholder-count="3">
+                <a href="{{ l.href }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;font-weight:{{ l.weight }};font-size:16px;color:{{ l.megaColor }}">
+                  <span>{{ l.label }}</span>
+                  <sc-if value="{{ l.current }}" hint-placeholder-val="{{ false }}"><span style="flex:none;width:22px;height:8px;border-radius:999px;background:var(--up-sapphire)"></span></sc-if>
+                </a>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ mobileMenuVisible }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:100%;height:calc(100vh - 100%);overflow-y:auto;background:#000">
+      <div style="padding:8px clamp(20px,5vw,96px) 40px;display:flex;flex-direction:column">
+        <div style="padding:20px 0 8px;font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-green)">Services</div>
+        <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="4">
+          <div style="">
+            <button type="button" onClick="{{ g.toggle }}" aria-expanded="{{ g.open }}" style="all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;font-size:22px;line-height:1;color:#fff">
+              <span>{{ g.title }}</span>
+              <span style="position:relative;flex:none;width:16px;height:16px">
+                <span style="position:absolute;left:0;top:7px;width:16px;height:2px;background:var(--up-green)"></span>
+                <span style="position:absolute;left:7px;top:0;width:2px;height:16px;background:var(--up-green);transform:scaleY({{ g.vScale }});transition:transform 220ms ease"></span>
+              </span>
+            </button>
+            <sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;padding:0 0 16px">
+                <sc-for list="{{ g.links }}" as="l" hint-placeholder-count="3">
+                  <a href="{{ l.href }}" style="display:flex;align-items:center;gap:12px;min-height:44px;font-weight:{{ l.weight }};font-size:17px;color:{{ l.color }}">
+                    <span>{{ l.label }}</span>
+                    <sc-if value="{{ l.current }}" hint-placeholder-val="{{ false }}"><span style="flex:none;width:22px;height:8px;border-radius:999px;background:var(--up-green)"></span></sc-if>
+                  </a>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <div style="display:flex;flex-direction:column;padding-top:16px">
+          <a href="#" style="min-height:56px;display:flex;align-items:center;font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;font-size:22px">Work</a>
+          <a href="#" style="min-height:56px;display:flex;align-items:center;font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;font-size:22px">Sectors</a>
+          <a href="#" style="min-height:56px;display:flex;align-items:center;font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;font-size:22px">About</a>
+        </div>
+        <a href="#enquire" onClick="{{ toggleMenu }}" style="opacity:1;margin-top:32px;align-self:flex-start"><x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.Button" variant="primary" size="md" hint-size="150px,50px">Let's chat</x-import></a>
+      </div>
+    </div>
+  </sc-if>
+</header>
+
+<section data-screen-label="Hero" style="position:relative;background:#000;color:#fff;overflow:hidden">
+  <div style="position:absolute;right:0;top:-15%;height:130%;aspect-ratio:886/942;transform:translateX(38%);pointer-events:none" data-flow="1">
+    <x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.FlowMark" path="c" width="100%" height="100%" opacity="{{ flowOpacity }}" hint-size="100%,100%"></x-import>
+  </div>
+  <div style="position:relative;max-width:2000px;margin:0 auto;padding-left:clamp(20px,5vw,96px);padding-right:clamp(20px,5vw,96px);box-sizing:border-box;padding-top:clamp(56px,8vw,120px);padding-bottom:clamp(64px,8vw,120px)">
+    <nav aria-label="Breadcrumb" data-anim="up" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:36px;font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase">
+      <a href="Shopify.dc.html" style="color:#fff" style-hover="color:var(--up-green);opacity:1" style-focus="outline:2px solid var(--up-green);outline-offset:4px">Shopify</a>
+      <span aria-hidden="true" style="width:18px;height:6px;border-radius:999px;background:var(--up-green)"></span>
+      <span aria-current="page" style="color:var(--up-green)">Headless &amp; modern storefronts</span>
+    </nav>
+    <h1 data-anim="lines" style="margin:0;font-family:var(--up-font-display);text-transform:uppercase;letter-spacing:0;line-height:0.89;max-width:70%;font-size:clamp(48px,7.6vw,128px)">
+      <span style="display:block;font-weight:800">Built for what</span>
+      <span style="display:block;font-weight:300">comes next.</span>
+    </h1>
+    <div style="display:flex;flex-direction:column;gap:40px;align-items:flex-start;margin-top:clamp(40px,5vw,72px);max-width:max(300px,min(580px,44vw))">
+      <p data-anim="up" style="margin:0;font-weight:300;font-size:clamp(18px,1.6vw,24px);line-height:1.35;color:#fff;text-wrap:pretty">Shopify's storefront technology has moved fast. Horizon has reset what a theme can do, and Hydrogen has made headless a serious option. We help you choose the right one for your brand, then build it properly.</p>
+      <div data-anim="up" style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="#enquire" style="display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--up-green);color:#000;font-weight:700;font-size:16px;transition:transform 120ms ease" style-hover="opacity:1;transform:translateY(-1px)" style-focus="outline:3px solid #fff;outline-offset:4px">Talk architecture</a>
+        <a href="#compare" style="display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;box-shadow:inset 0 0 0 1px #fff;color:#fff;font-weight:700;font-size:16px;transition:transform 120ms ease" style-hover="opacity:1;transform:translateY(-1px)" style-focus="outline:3px solid var(--up-green);outline-offset:4px">Horizon or headless?</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="From" style="background:#000;color:#fff;border-top:1px solid var(--up-rule-inverse)">
+  <div style="max-width:2000px;margin:0 auto;padding-left:clamp(20px,5vw,96px);padding-right:clamp(20px,5vw,96px);box-sizing:border-box;padding-top:clamp(28px,3vw,44px);padding-bottom:clamp(28px,3vw,44px);display:flex;flex-wrap:wrap;align-items:center;gap:20px clamp(24px,3vw,48px)">
+    <span style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-grey-ink-dark)">The stack we build on</span>
+    <div data-anim="stagger" style="display:flex;flex-wrap:wrap;gap:10px">
+      <sc-for list="{{ platforms }}" as="p" hint-placeholder-count="5">
+        <span style="display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--up-rule-inverse);font-weight:700;font-size:15px;color:#fff">{{ p }}</span>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="compare" data-screen-label="Compare" style="background:#fff">
+  <div style="max-width:2000px;margin:0 auto;padding-left:clamp(20px,5vw,96px);padding-right:clamp(20px,5vw,96px);box-sizing:border-box;padding-top:clamp(80px,9vw,140px);padding-bottom:clamp(80px,9vw,140px);display:flex;flex-direction:column;gap:clamp(48px,6vw,96px)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px clamp(40px,6vw,120px);align-items:end">
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div data-anim="up" style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-grey-500)">Horizon or headless?</div>
+        <h2 data-anim="lines" style="margin:0;font-family:var(--up-font-display);text-transform:uppercase;letter-spacing:0;line-height:0.89;font-size:clamp(44px,5.6vw,92px)">
+          <span style="display:block;font-weight:800">Two good answers.</span>
+          <span style="display:block;font-weight:300">One is right for you.</span>
+        </h2>
+      </div>
+      <p data-anim="up" style="margin:0;max-width:520px;font-weight:300;font-size:clamp(18px,1.5vw,21px);line-height:1.4;color:var(--up-grey-600);text-wrap:pretty">Headless isn't automatically faster or better. For most brands a well-built Horizon theme is the smarter move. For some, only headless will do. We'll tell you which, and why.</p>
+    </div>
+    <div data-anim="stagger" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:56px clamp(40px,5vw,96px)">
+      <div style="display:flex;flex-direction:column;gap:28px;padding-top:28px;border-top:1px solid #111">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span aria-hidden="true" style="width:44px;height:10px;border-radius:999px;background:var(--up-sapphire)"></span>
+          <span style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-sapphire)">Theme</span>
+        </div>
+        <h3 style="margin:0;font-family:var(--up-font-display);text-transform:uppercase;letter-spacing:0;line-height:0.89;font-weight:800;font-size:clamp(34px,3.6vw,60px)">Horizon</h3>
+        <dl style="margin:0;display:flex;flex-direction:column">
+          <sc-for list="{{ horizon }}" as="c" hint-placeholder-count="5">
+            <div style="display:grid;grid-template-columns:minmax(110px,0.4fr) minmax(0,1fr);gap:8px 20px;padding:18px 0;border-bottom:1px solid #DDD">
+              <dt style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;font-size:12px;color:#000;padding-top:3px">{{ c.k }}</dt>
+              <dd style="margin:0;font-weight:300;font-size:clamp(17px,1.3vw,19px);line-height:1.45;color:var(--up-grey-700);text-wrap:pretty">{{ c.v }}</dd>
+            </div>
+          </sc-for>
+        </dl>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:28px;padding-top:28px;border-top:1px solid #111">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span aria-hidden="true" style="width:44px;height:10px;border-radius:999px;background:#000"></span>
+          <span style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-sapphire)">Headless</span>
+        </div>
+        <h3 style="margin:0;font-family:var(--up-font-display);text-transform:uppercase;letter-spacing:0;line-height:0.89;font-weight:800;font-size:clamp(34px,3.6vw,60px)">Hydrogen</h3>
+        <dl style="margin:0;display:flex;flex-direction:column">
+          <sc-for list="{{ hydrogen }}" as="c" hint-placeholder-count="5">
+            <div style="display:grid;grid-template-columns:minmax(110px,0.4fr) minmax(0,1fr);gap:8px 20px;padding:18px 0;border-bottom:1px solid #DDD">
+              <dt style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;font-size:12px;color:#000;padding-top:3px">{{ c.k }}</dt>
+              <dd style="margin:0;font-weight:300;font-size:clamp(17px,1.3vw,19px);line-height:1.45;color:var(--up-grey-700);text-wrap:pretty">{{ c.v }}</dd>
+            </div>
+          </sc-for>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="What moves" style="position:relative;background:var(--up-sapphire);color:#fff;overflow:hidden">
+  <div style="position:relative;max-width:2000px;margin:0 auto;padding-left:clamp(20px,5vw,96px);padding-right:clamp(20px,5vw,96px);box-sizing:border-box;padding-top:clamp(80px,9vw,140px);padding-bottom:clamp(80px,9vw,140px)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px clamp(40px,6vw,120px);align-items:end;margin-bottom:clamp(48px,6vw,96px)">
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div data-anim="up" style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:#fff">When headless earns its place</div>
+        <h2 data-anim="lines" style="margin:0;font-family:var(--up-font-display);text-transform:uppercase;letter-spacing:0;line-height:0.89;font-size:clamp(44px,6vw,96px)">
+          <span style="display:block;font-weight:800">Signs you've</span>
+          <span style="display:block;font-weight:300">outgrown a theme.</span>
+        </h2>
+      </div>
+      <p data-anim="up" style="margin:0;max-width:480px;font-weight:300;font-size:clamp(18px,1.5vw,21px);line-height:1.4;color:#fff;text-wrap:pretty">If several of these sound familiar, it's worth a proper conversation about going headless.</p>
+    </div>
+    <div data-anim="stagger" style="display:grid;grid-template-columns:{{ moveCols }};gap:0 clamp(24px,3vw,48px)">
+      <sc-for list="{{ moves }}" as="m" hint-placeholder-count="8">
+        <div style="display:flex;flex-direction:column;gap:12px;padding:28px 0;border-top:1px solid #fff">
+          <span style="font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;font-size:clamp(22px,1.9vw,28px);line-height:0.95">{{ m.title }}</span>
+          <span style="font-weight:300;font-size:17px;line-height:1.45;color:#fff;text-wrap:pretty">{{ m.body }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="how" data-screen-label="Process" style="position:relative;background:#000;color:#fff;overflow:hidden">
+  <div style="position:absolute;left:0;top:-15%;height:130%;aspect-ratio:886/942;transform:translateX(-45%);pointer-events:none" data-flow="1">
+    <x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.FlowMark" path="b" width="100%" height="100%" opacity="0.3" hint-size="100%,100%"></x-import>
+  </div>
+  <div style="position:relative;max-width:2000px;margin:0 auto;padding-left:clamp(20px,5vw,96px);padding-right:clamp(20px,5vw,96px);box-sizing:border-box;padding-top:clamp(80px,9vw,140px);padding-bottom:clamp(80px,9vw,140px)">
+    <div data-anim="up" style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-green);margin-bottom:24px">How we do it</div>
+    <h2 data-anim="lines" style="margin:0;font-family:var(--up-font-display);text-transform:uppercase;letter-spacing:0;line-height:0.89;margin-bottom:clamp(56px,6vw,96px);font-size:clamp(44px,6vw,96px)">
+      <span style="display:block;font-weight:800">Decide first.</span>
+      <span style="display:block;font-weight:300">Then build.</span>
+    </h2>
+    <ol data-anim="stagger" style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:{{ stepCols }};gap:48px 32px">
+      <sc-for list="{{ steps }}" as="p" hint-placeholder-count="6">
+        <li style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:44px;height:10px;border-radius:999px;background:var(--up-green);flex:none"></div>
+            <div style="flex:1;height:1px;background:var(--up-rule-inverse)"></div>
+          </div>
+          <div style="font-family:var(--up-font-display);font-weight:800;font-size:64px;line-height:0.9;color:var(--up-green)">{{ p.n }}</div>
+          <div style="font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;font-size:26px;line-height:1">{{ p.title }}</div>
+          <p style="margin:0;font-weight:300;font-size:17px;line-height:1.4;color:var(--up-grey-ink-dark);text-wrap:pretty">{{ p.body }}</p>
+        </li>
+      </sc-for>
+    </ol>
+  </div>
+</section>
+
+<section data-screen-label="FAQ" style="background:#fff;border-top:1px solid var(--up-grey-200)">
+  <div style="max-width:2000px;margin:0 auto;padding-left:clamp(20px,5vw,96px);padding-right:clamp(20px,5vw,96px);box-sizing:border-box;padding-top:clamp(80px,9vw,140px);padding-bottom:clamp(80px,9vw,140px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:48px clamp(32px,5vw,96px)">
+    <div>
+      <div data-anim="up" style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-grey-500);margin-bottom:24px">Questions</div>
+      <h2 data-anim="lines" style="margin:0;font-family:var(--up-font-display);text-transform:uppercase;letter-spacing:0;line-height:0.89;font-size:clamp(40px,4.6vw,76px)">
+        <span style="display:block;font-weight:800">Before</span>
+        <span style="display:block;font-weight:300">you decide.</span>
+      </h2>
+    </div>
+    <div data-anim="stagger" style="border-top:1px solid #111">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+        <div style="border-bottom:1px solid var(--up-grey-300)">
+          <button type="button" onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font-family:var(--up-font-display);font-weight:800;text-transform:uppercase;font-size:clamp(18px,1.6vw,22px);line-height:1.1" style-focus="outline:2px solid var(--up-sapphire);outline-offset:4px">
+            <span>{{ f.q }}</span>
+            <span style="position:relative;flex:none;width:18px;height:18px">
+              <span style="position:absolute;left:0;top:8px;width:18px;height:2px;background:var(--up-sapphire)"></span>
+              <sc-if value="{{ f.closed }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;left:8px;top:0;width:2px;height:18px;background:var(--up-sapphire)"></span></sc-if>
+            </span>
+          </button>
+          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;padding:0 48px 28px 0;font-weight:300;font-size:17px;line-height:1.45;color:var(--up-grey-600);text-wrap:pretty">{{ f.a }}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Close" style="position:relative;background:var(--up-green);color:#000;overflow:hidden">
+  <div style="position:absolute;right:0;top:-15%;height:130%;aspect-ratio:886/942;transform:translateX(38%);pointer-events:none" data-flow="1">
+    <x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.FlowMark" path="a" color="#000" width="100%" height="100%" opacity="{{ flowOpacity }}" hint-size="100%,100%"></x-import>
+  </div>
+  <div style="position:relative;max-width:2000px;margin:0 auto;padding-left:clamp(20px,5vw,96px);padding-right:clamp(20px,5vw,96px);box-sizing:border-box;padding-top:clamp(80px,10vw,160px);padding-bottom:clamp(80px,10vw,160px)">
+    <h2 data-anim="lines" style="margin:0;font-family:var(--up-font-display);text-transform:uppercase;letter-spacing:0;line-height:0.89;font-size:clamp(52px,8vw,140px)">
+      <span style="display:block;font-weight:800">Let's pick</span>
+      <span style="display:block;font-weight:300">the right stack.</span>
+    </h2>
+  </div>
+</section>
+
+<section id="enquire" data-screen-label="Enquire" style="background:#fff">
+  <div style="max-width:2000px;margin:0 auto;padding-left:clamp(20px,5vw,96px);padding-right:clamp(20px,5vw,96px);box-sizing:border-box;padding-top:clamp(80px,9vw,140px);padding-bottom:clamp(80px,9vw,140px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px clamp(32px,5vw,96px)">
+    <div>
+      <div data-anim="up" style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-grey-500);margin-bottom:24px">Talk to us</div>
+      <p data-anim="up" style="margin:0 0 24px;max-width:480px;font-weight:300;font-size:clamp(22px,2vw,30px);line-height:1.3;color:#000;text-wrap:pretty">Tell us what your store needs to do that it can't today. We'll come back with an honest recommendation, even if that's staying on a theme.</p>
+      <p data-anim="up" style="margin:0;max-width:440px;font-weight:300;font-size:19px;line-height:1.4;color:var(--up-grey-600)">A short call, no obligation. You'll speak to the developers who'd build it.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <div>
+        <div style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:14px">Currently running</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <sc-for list="{{ fromPicks }}" as="n" hint-placeholder-count="5">
+            <x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.Button" variant="{{ n.variant }}" size="sm" on-click="{{ n.pick }}" hint-size="120px,38px">{{ n.label }}</x-import>
+          </sc-for>
+        </div>
+      </div>
+      <x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.Input" label="Name" placeholder="Your name" hint-size="100%,70px"></x-import>
+      <x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.Input" label="Email" type="email" placeholder="you@brand.com" hint-size="100%,70px"></x-import>
+      <x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.Input" label="Current store" placeholder="yourbrand.com" hint-size="100%,70px"></x-import>
+      <div style="padding-top:8px">
+        <x-import component-from-global-scope="UpratedDesignSystem_0f5cf5.Button" variant="sapphire" size="lg" hint-size="220px,62px">Send enquiry</x-import>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer data-screen-label="Footer" style="background:#000;color:#fff">
+  <div style="max-width:2000px;margin:0 auto;padding:64px clamp(20px,5vw,96px) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <img src="assets/logo-white.png" alt="Uprated" style="height:56px;width:auto;display:block;align-self:flex-start">
+      <p data-anim="up" style="margin:0;max-width:320px;font-weight:300;font-size:15px;line-height:1.4;color:var(--up-grey-ink-dark)">Stronger brands. Smarter growth. Less friction.</p>
+    </div>
+    <div style="display:flex;gap:64px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:12px;font-weight:300;font-size:15px">
+        <div style="font-weight:700;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-green);margin-bottom:4px">Shopify</div>
+        <sc-for list="{{ footerLinks }}" as="s" hint-placeholder-count="9"><a href="{{ s.href }}">{{ s.title }}</a></sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;font-weight:300;font-size:15px">
+        <div style="font-weight:700;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--up-green);margin-bottom:4px">Uprated</div>
+        <a href="#">Work</a><a href="#">About</a><a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:2000px;margin:0 auto;padding:24px clamp(20px,5vw,96px) 40px;border-top:1px solid var(--up-rule-inverse);font-weight:300;font-size:13px;color:var(--up-grey-500)">Uprated. All rights reserved.</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;flowTreatment&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;playful&quot;,&quot;refined&quot;],&quot;default&quot;:&quot;playful&quot;,&quot;tsType&quot;:&quot;'playful'|'refined'&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;strong&quot;,&quot;subtle&quot;,&quot;off&quot;],&quot;default&quot;:&quot;strong&quot;,&quot;tsType&quot;:&quot;'strong'|'subtle'|'off'&quot;}}">
+class Component extends DCLogic {
+  currentPage = 'Shopify & E-Commerce';
+  componentDidMount() {
+    this._onResize = () => this.setState({ vw: innerWidth, ...(innerWidth >= 1000 ? { menu: false } : { mega: false }) });
+    addEventListener('resize', this._onResize);
+    this._seen = new WeakSet();
+    this._flowSeen = new WeakSet();
+    this._mode = this.props.motion ?? 'strong';
+    if (this._mode === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this._io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      this._io.unobserve(e.target);
+      (e.target.__play || []).forEach(f => f());
+    }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    this.scan();
+    this._poll = setInterval(() => this.scan(), 400);
+    setTimeout(() => clearInterval(this._poll), 6000);
+    this._onScroll = () => { if (!this._raf) this._raf = requestAnimationFrame(() => { this._raf = 0; this.parallax(); }); };
+    addEventListener('scroll', this._onScroll, { passive: true });
+    this.parallax();
+  }
+  componentWillUnmount() {
+    removeEventListener('resize', this._onResize);
+    this._io && this._io.disconnect();
+    clearInterval(this._poll);
+    this._onScroll && removeEventListener('scroll', this._onScroll);
+  }
+  componentDidUpdate(pp, ps) {
+    if (!this._io) return;
+    this.scan();
+    if (ps.svc !== this.state.svc) {
+      const p = document.querySelector('[data-svc-panel]');
+      if (p) {
+        const img = p.children[0], txt = p.children[1], s = this._mode === 'subtle' ? 0.5 : 1;
+        img && img.animate([{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 520, easing: 'cubic-bezier(.7,0,.2,1)' });
+        txt && [...txt.children].forEach((c, i) => c.animate([{ opacity: 0, transform: `translateY(${24 * s}px)` }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 60 * i, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
+      }
+    }
+  }
+  prep(el, keyframes, opts) {
+    const a = el.animate(keyframes, { fill: 'both', easing: 'cubic-bezier(.2,.7,.2,1)', ...opts });
+    a.pause(); a.currentTime = 0;
+    a.onfinish = () => a.cancel();
+    return () => a.play();
+  }
+  observe(host, plays) {
+    host.__play = plays;
+    this._io.observe(host);
+  }
+  scan() {
+    const s = this._mode === 'subtle' ? 0.45 : 1;
+    document.querySelectorAll('[data-anim]').forEach(el => {
+      if (this._seen.has(el)) return;
+      const t = el.dataset.anim;
+      if (t === 'stagger' && !el.children.length) return;
+      this._seen.add(el);
+      if (t === 'up') this.observe(el, [this.prep(el, [{ opacity: 0, transform: `translateY(${56 * s}px)` }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 120 })]);
+      if (t === 'lines') this.observe(el, [...el.children].map((c, i) => this.prep(c, [
+        { clipPath: 'inset(0 0 100% 0)', transform: `translateY(${0.6 * s}em) skewY(${4 * s}deg)`, opacity: 0 },
+        { clipPath: 'inset(0 0 -20% 0)', transform: 'none', opacity: 1 }], { duration: 1100, delay: 140 * i, easing: 'cubic-bezier(.16,1,.3,1)' })));
+      if (t === 'stagger') this.observe(el, [...el.children].map((c, i) => this.prep(c, [{ opacity: 0, transform: `translateY(${70 * s}px)` }, { opacity: 1, transform: 'none' }], { duration: 850, delay: 90 * i })));
+      if (t === 'wipe') this.observe(el, [this.prep(el, [{ clipPath: 'inset(100% 0 0 0)', transform: `scale(${1 + 0.12 * s})` }, { clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: 1400, easing: 'cubic-bezier(.7,0,.2,1)' })]);
+    });
+    document.querySelectorAll('[data-count]').forEach(el => {
+      if (this._seen.has(el) || !el.textContent) return;
+      this._seen.add(el);
+      const orig = el.textContent, m = orig.match(/^([^\d]*)([\d.]+)(.*)$/);
+      if (!m) return;
+      const target = parseFloat(m[2]), dec = (m[2].split('.')[1] || '').length;
+      el.textContent = m[1] + (0).toFixed(dec) + m[3];
+      this.observe(el, [() => {
+        const t0 = performance.now(), d = 1600;
+        const step = now => {
+          const p = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - p, 4);
+          el.textContent = p < 1 ? m[1] + (target * e).toFixed(dec) + m[3] : orig;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }]);
+    });
+    document.querySelectorAll('[data-flow] path').forEach(p => {
+      if (this._flowSeen.has(p)) return;
+      this._flowSeen.add(p);
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = len;
+      p.style.strokeDashoffset = len;
+      const host = p.closest('[data-flow]');
+      this.observe(host, [() => p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: this._mode === 'subtle' ? 2600 : 3200, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' })]);
+    });
+  }
+  parallax() {
+    const vh = innerHeight, k = this._mode === 'subtle' ? 0.06 : 0.16;
+    document.querySelectorAll('[data-flow] svg').forEach(svg => {
+      const r = svg.parentElement.parentElement.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const c = r.top + r.height / 2 - vh / 2;
+      svg.style.translate = `0 ${(-c * k).toFixed(1)}px`;
+      svg.style.rotate = `${(c * k * 0.02).toFixed(2)}deg`;
+    });
+  }
+  state = { open: 0, from: 0, mega: false, menu: false, mobGroup: 3, vw: typeof window !== 'undefined' ? window.innerWidth : 1440 };
+  renderVals() {
+    const flow = this.props.flowTreatment ?? 'playful', vw = this.state.vw;
+    const faqs = [
+      { q: 'Is headless faster than a theme?', a: 'Not automatically. A well-built Horizon theme is already fast. Headless can go further, but only when it is engineered and cached properly. We will show you where the real speed gains are for your store.' },
+      { q: 'Will our apps still work?', a: 'On a Horizon theme, most apps work as normal. Headless is different: many apps need custom integration work, so we audit your app stack before recommending it.' },
+      { q: 'Can our team still edit the store?', a: 'Yes. Horizon has drag-and-drop blocks built in. For headless builds we connect a content management system so your team can update pages without a developer.' },
+      { q: 'Is headless more expensive to run?', a: 'Usually, yes. Hosting on Oxygen is included with Shopify, but you own a custom codebase that needs ongoing development. We will be upfront about the running costs.' },
+      { q: 'We are on an older theme. Should we move to Horizon?', a: 'Often, but not always mid-season. We will assess your current theme, customisations and trading calendar and recommend the right moment.' }
+    ].map((f, i) => ({ ...f, open: this.state.open === i, closed: this.state.open !== i, toggle: () => this.setState(s => ({ open: s.open === i ? -1 : i })) }));
+    const desk = this.state.vw >= 1000, mega = desk && this.state.mega, menu = !desk && this.state.menu;
+    const navGroups = [
+      ['Brand Strategy & Insight', ['Brand Strategy', 'Google Analytics Consultancy']],
+      ['Performance Marketing', ['Paid Search', 'Paid Social', 'SEO & AEO', 'Email Marketing']],
+      ['Social, Influencer & Content', ['Organic Social', 'Influencer Marketing']],
+      ['Shopify & E-Commerce', ['Shopify & E-Commerce', 'Design & UX', 'CRO']]
+    ].map(([title, links], i) => {
+      const open = this.state.mobGroup === i;
+      return { n: String(i + 1).padStart(2, '0'), title, open, vScale: open ? 0 : 1, toggle: () => this.setState(s => ({ mobGroup: s.mobGroup === i ? -1 : i })),
+        links: links.map(label => { const current = label === this.currentPage; return { label, current, href: label === 'Shopify & E-Commerce' ? 'Shopify.dc.html' : '#', weight: current ? 700 : 300, color: current ? 'var(--up-green)' : '#fff', megaColor: current ? 'var(--up-sapphire)' : '#000' }; }) };
+    });
+    return {
+      isDesktop: desk, isMobile: !desk, megaOpen: mega, megaVisible: mega, menuOpen: menu, mobileMenuVisible: menu, navGroups,
+      servicesColor: mega ? 'var(--up-sapphire)' : 'inherit', navBg: mega ? '#fff' : '#000', navInk: mega ? '#000' : '#fff', logoWhiteOp: mega ? 0 : 1, logoBlackOp: mega ? 1 : 0,
+      megaHidden: !mega, megaOpacity: mega ? 1 : 0, megaVis: mega ? 'visible' : 'hidden', megaVisDelay: mega ? '0s' : '420ms', megaClip: mega ? '0%' : '100%', megaY: mega ? '0px' : '-12px', megaPE: mega ? 'auto' : 'none', chevY: mega ? '2px' : '-2px', chevRot: mega ? '225deg' : '45deg',
+      menuLabel: menu ? 'Close' : 'Menu', barTop: menu ? '6px' : '0px', barBot: menu ? '6px' : '12px', barRotA: menu ? '45deg' : '0deg', barRotB: menu ? '-45deg' : '0deg',
+      openMega: () => { if (!this.state.mega) this.setState({ mega: true }); }, closeMega: () => { if (this.state.mega) this.setState({ mega: false }); },
+      toggleMega: () => this.setState(s => ({ mega: !s.mega })), toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
+      flowOpacity: flow === 'refined' ? 0.3 : 1,
+      platforms: ['Horizon', 'Hydrogen', 'Oxygen', 'Storefront API', 'Shopify Plus', 'Headless CMS'],
+      horizon: [
+        ['What it is', "Shopify's newest theme framework, built from small, self-contained blocks."],
+        ['Best for', 'Most growing brands, including large catalogues on Shopify Plus.'],
+        ['Editing', 'Drag-and-drop blocks your team can rearrange without a developer.'],
+        ['Apps', 'Works with the Shopify app ecosystem as standard.'],
+        ['Running cost', 'Lower. Hosting is included and there is less custom code to maintain.']
+      ].map(([k, v]) => ({ k, v })),
+      hydrogen: [
+        ['What it is', "Shopify's framework for custom storefronts, hosted on Oxygen at the edge."],
+        ['Best for', 'Brands whose experience, content or markets have outgrown a theme.'],
+        ['Editing', 'Through a headless CMS, set up so your team stays in control.'],
+        ['Apps', 'Many need custom integration, so we plan for it up front.'],
+        ['Running cost', 'Higher. You own a codebase that needs ongoing development.']
+      ].map(([k, v]) => ({ k, v })),
+      moves: [
+        ['Content-led storytelling', 'Editorial, lookbooks and campaigns that need more freedom than theme sections allow.'],
+        ['Multiple storefronts', 'Several brands, regions or languages from one shared codebase.'],
+        ['Custom experiences', 'Configurators, bundles or product journeys a theme can only approximate.'],
+        ['Heavy app reliance', "Too many scripts doing jobs that should be built in."],
+        ['A product team in-house', 'Developers who want to ship and test on a modern React stack.'],
+        ['Selling beyond the store', 'Apps, kiosks, marketplaces and AI shopping agents fed from one source.'],
+        ['Speed at scale', 'Large catalogues and international traffic where every millisecond is measured.'],
+        ['Room to experiment', 'Testing ideas quickly without being held back by a theme.']
+      ].map(([title, body]) => ({ title, body })),
+      moveCols: vw >= 1100 ? 'repeat(4,minmax(0,1fr))' : vw >= 640 ? 'repeat(2,minmax(0,1fr))' : '1fr',
+      steps: [
+        ['Assess', 'Your store, apps, content and team, and what the business needs it to do next.'],
+        ['Recommend', 'Horizon, headless or a staged route, with the costs and trade-offs written down.'],
+        ['Design', 'The experience first, so the technology serves the brand, not the other way round.'],
+        ['Build', 'Horizon blocks or a Hydrogen storefront, with a CMS where it adds value.'],
+        ['Launch', 'Tested on real data, with tracking verified and a team watching every order.'],
+        ['Evolve', 'Ongoing development, testing and speed work as Shopify keeps moving.']
+      ].map(([title, body], i) => ({ n: String(i + 1).padStart(2, '0'), title, body })),
+      stepCols: vw >= 1200 ? 'repeat(6,minmax(0,1fr))' : vw >= 640 ? 'repeat(3,minmax(0,1fr))' : '1fr',
+      fromPicks: ['An older Shopify theme', 'Horizon', 'Shopify Plus', 'Another platform', 'Not sure'].map((label, i) => ({ label, variant: this.state.from === i ? 'solid' : 'outline', pick: () => this.setState({ from: i }) })),
+      footerLinks: [['Store setup & build', '#'], ['Theme design & development', '#'], ['Migration & replatforming', 'Shopify Migration.dc.html'], ['Headless & modern storefronts', 'Shopify Headless.dc.html'], ['Custom app development', '#'], ['Integrations', '#'], ['SEO & conversion', '#'], ['Speed & performance', '#'], ['Growth & support', '#']].map(([title, href]) => ({ title, href })),
+      faqs
+    };
+  }
+}
+</script>
+</body>
+</html>

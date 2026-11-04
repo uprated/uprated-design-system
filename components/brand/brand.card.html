@@ -1,0 +1,65 @@
+<!-- @dsCard group="6 Components" viewport="700x300" name="2 Brand" subtitle="Lockup, section labels, stat figures and the flow graphic" -->
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>html,body{margin:0;background:#fff;font-family:var(--up-font-text)}*{box-sizing:border-box}</style>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+</head><body>
+<div id="root"></div>
+<script>
+(function () {
+  var need = ["Lockup","SectionLabel","StatFigure","FlowMark"];
+  function findNS() {
+    var keys = Object.keys(window);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (/^\d+$/.test(k) || k === 'frames' || k === 'self' || k === 'top' || k === 'parent' || k === 'window') continue;
+      var v;
+      try { v = window[k]; } catch (e) { continue; }
+      if (!v || typeof v !== 'object') continue;
+      var ok = true;
+      for (var j = 0; j < need.length; j++) {
+        try { if (typeof v[need[j]] !== 'function') { ok = false; break; } }
+        catch (e) { ok = false; break; }
+      }
+      if (ok) return v;
+    }
+    return null;
+  }
+  var h = React.createElement;
+  var NS = findNS();
+  var root = ReactDOM.createRoot(document.getElementById('root'));
+  if (!NS) {
+    root.render(h('div', { style: { padding: 20, fontWeight: 300, fontSize: 15, color: 'var(--up-text-muted)' } },
+      'Component bundle not built yet \u2014 this card renders once _ds_bundle.js is generated.'));
+    return;
+  }
+  var Lockup = NS.Lockup, SectionLabel = NS.SectionLabel, StatFigure = NS.StatFigure, FlowMark = NS.FlowMark;
+  function Demo() {
+    return h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr' } },
+      h('div', { style: { position: 'relative', background: 'var(--up-black)', padding: 20, height: 300, overflow: 'hidden' } },
+        h(FlowMark, { path: 'a', color: 'var(--up-green)', side: 'right', bleed: 0.6 }),
+        h(SectionLabel, { ground: 'dark', size: 11 }, '03 \u2014 Creative direction'),
+        h(SectionLabel, { ground: 'dark', size: 11, color: 'var(--up-green)', style: { marginTop: 28 } }, 'Case study'),
+        h('div', { style: { display: 'flex', gap: 26, marginTop: 20 } },
+          h(StatFigure, { value: '+63%', label: 'Impressions', size: 40, ground: 'dark' }),
+          h(StatFigure, { value: '$6', label: 'Cost per lead', size: 40, ground: 'dark' })
+        ),
+        h(Lockup, { ground: 'dark', height: 26, src: '../../assets/logo-white.png', style: { position: 'absolute', left: 20, bottom: 16 } })
+      ),
+      h('div', { style: { position: 'relative', background: 'var(--up-white)', boxShadow: 'inset 0 0 0 1px var(--up-rule)', padding: 20, height: 300 } },
+        h(SectionLabel, { size: 11 }, '01 \u2014 Objectives'),
+        h('div', { style: { display: 'flex', gap: 26, marginTop: 34 } },
+          h(StatFigure, { value: '+200', label: 'B2B leads', size: 40, ground: 'light' }),
+          h(StatFigure, { value: '\u221295%', label: 'Duplicate content', size: 40, ground: 'light', weight: 300 })
+        ),
+        h(SectionLabel, { size: 11, style: { marginTop: 26 } }, 'Figure in Light \u2014 quieter treatment'),
+        h(Lockup, { ground: 'light', height: 26, src: '../../assets/logo-black.png', style: { position: 'absolute', right: 20, bottom: 16 } })
+      )
+    );
+  }
+  root.render(h(Demo));
+})();
+</script>
+</body></html>

@@ -1,0 +1,36 @@
+/* Gilroy — brand display + text face. Licensed weights supplied by Uprated.
+   Cuts in the system: ExtraBold (800) display, Bold (700) buttons, Light (300) body.
+   Caps labels and rails use Bold (700) — Light was too fragile at label sizes with
+   wide tracking. A Gilroy Medium (500) file sits unapproved in sources/font-trial/;
+   uncomment the rule at the foot of this file to try it instead. */
+@font-face {
+  font-family: 'Gilroy';
+  src: url('../assets/fonts/Gilroy-ExtraBold.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gilroy';
+  src: url('../assets/fonts/Gilroy-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gilroy';
+  src: url('../assets/fonts/Gilroy-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Awaiting Gilroy-Medium.otf — until then 500 resolves to the Light cut.
+@font-face {
+  font-family: 'Gilroy';
+  src: url('../assets/fonts/Gilroy-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+*/

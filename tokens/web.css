@@ -1,0 +1,33 @@
+:root {
+  /* Web container. Decks keep 1920x1080 with 96px margins (layout.css). */
+  --up-container-web: 2000px; /* @kind spacing */
+  --up-gutter-web: clamp(20px, 5vw, 96px); /* @kind spacing */
+  --up-section-pad: clamp(80px, 9vw, 140px); /* @kind spacing */
+  --up-sticky-top: 140px; /* @kind spacing */
+  --up-nav-h: 84px; /* @kind spacing */
+  --up-nav-logo-h: 30px; /* @kind spacing */
+
+  /* Fluid display scale. Tracking stays 0, leading 0.89. */
+  --up-web-h1: clamp(48px, 7.6vw, 128px); /* @kind font */
+  --up-web-h2: clamp(40px, 5.6vw, 96px); /* @kind font */
+  --up-web-close: clamp(52px, 8vw, 140px); /* @kind font */
+  --up-web-item: clamp(22px, 2.2vw, 32px); /* @kind font */
+  --up-web-lead: clamp(18px, 1.5vw, 22px); /* @kind font */
+  --up-web-body: clamp(17px, 1.3vw, 19px); /* @kind font */
+  --up-web-eyebrow: 13px; /* @kind font */
+  --up-web-numeral: clamp(56px, 6.4vw, 112px); /* @kind font */
+
+  /* Pill marker: the house divider (breadcrumbs, step markers, link arrows, rule centres) */
+  --up-pill-marker-w: 44px; /* @kind spacing */
+  --up-pill-marker-h: 10px; /* @kind spacing */
+
+  /* Grey ground: quiet web separator. Black ink; small labels black, not sapphire. */
+  --up-surface-grey: var(--up-grey-100);
+  --up-rule-on-grey: rgba(0, 0, 0, 0.14);
+
+  /* Breakpoints, for reference only (CSS can't read custom properties inside @media). */
+  --up-bp-nav: 1000px; /* @kind other */
+  --up-bp-grid-2: 1100px; /* @kind other */
+  --up-bp-track-3: 1200px; /* @kind other */
+  --up-bp-stack: 640px; /* @kind other */
+}

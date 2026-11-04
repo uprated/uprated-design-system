@@ -1,0 +1,20 @@
+POLISH PASSES
+
+Run these as SEPARATE messages, in this order, after the first build.
+Asking for all of them at once gets you one dimension done well and the
+rest done badly.
+
+-- PASS 1 - TYPOGRAPHY ONLY ---------------------------------------------
+Review every heading and body size. Establish a strict type scale. Fix
+line-height and letter-spacing. Touch nothing else.
+
+-- PASS 2 - SPACING ONLY ------------------------------------------------
+Audit vertical rhythm section by section. Increase whitespace wherever a
+section feels cramped. Touch nothing else.
+
+-- PASS 3 - MOTION ONLY -------------------------------------------------
+Add scroll-reveal and hover states. Subtle, 200-300ms, nothing bounces.
+Respect prefers-reduced-motion. Touch nothing else.
+
+-- THEN - MOBILE --------------------------------------------------------
+Show me every page at 375px wide and fix what breaks.

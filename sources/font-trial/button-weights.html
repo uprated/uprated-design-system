@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Button weight trial</title><link rel="stylesheet" href="../../styles.css">
+<style>
+@font-face{font-family:'GilroyTrial';src:url('Gilroy-Light.ttf') format('truetype');font-weight:300;font-display:block}
+@font-face{font-family:'GilroyTrial';src:url('Gilroy-Regular.ttf') format('truetype');font-weight:400;font-display:block}
+@font-face{font-family:'GilroyTrial';src:url('Gilroy-Medium.ttf') format('truetype');font-weight:500;font-display:block}
+@font-face{font-family:'GilroyTrial';src:url('Gilroy-Bold.ttf') format('truetype');font-weight:700;font-display:block}
+@font-face{font-family:'GilroyTrial';src:url('Gilroy-Heavy.ttf') format('truetype');font-weight:800;font-display:block}
+html,body{margin:0;background:var(--up-white);font-family:'GilroyTrial','Gilroy',sans-serif;-webkit-font-smoothing:antialiased;color:var(--up-black)}
+*{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto;padding:56px 40px 96px;display:flex;flex-direction:column;gap:0}
+.kicker{font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--up-text-label)}
+h1{font-family:'GilroyTrial';font-weight:800;font-size:52px;line-height:.95;letter-spacing:0;margin:14px 0 10px}
+.lede{font-weight:300;font-size:19px;line-height:1.4;max-width:60ch;color:var(--up-grey-600);margin:0 0 8px}
+.row{display:grid;grid-template-columns:120px 1fr;gap:32px;align-items:center;padding:28px 0;border-top:1px solid var(--up-rule)}
+.row:first-of-type{border-top:1px solid var(--up-rule-strong)}
+.meta{display:flex;flex-direction:column;gap:4px}
+.wname{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.wnum{font-size:12px;font-weight:300;color:var(--up-text-label)}
+.set{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{font-family:'GilroyTrial';letter-spacing:.14em;text-transform:uppercase;line-height:1;font-size:20px;padding:14px 30px;border-radius:999px;cursor:pointer;transition:opacity 120ms ease,transform 120ms ease}
+.btn:hover{transform:translateY(-1px)}
+.primary{background:var(--up-green);color:var(--up-black);border:1px solid var(--up-green)}
+.solid{background:var(--up-black);color:var(--up-white);border:1px solid var(--up-black)}
+.outline{background:transparent;color:var(--up-black);border:1px solid var(--up-black)}
+.sapphire{background:var(--up-sapphire);color:var(--up-white);border:1px solid var(--up-sapphire)}
+.sq{border-radius:0}
+.dark{background:var(--up-black);margin-top:56px;padding:44px 40px}
+.dark .row{border-top:1px solid var(--up-rule-inverse)}
+.dark .row:first-of-type{border-top:1px solid var(--up-rule-inverse)}
+.dark .wname{color:var(--up-white)}
+.dark .wnum{color:var(--up-grey-ink-dark)}
+.ghost{background:transparent;color:var(--up-white);border:1px solid var(--up-grey-700)}
+.sizes{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.sm{font-size:16px;padding:10px 22px}
+.lg{font-size:26px;padding:18px 40px}
+.note{font-weight:300;font-size:15px;line-height:1.5;color:var(--up-grey-600);max-width:62ch;margin-top:44px;padding-top:20px;border-top:1px solid var(--up-rule)}
+.note b{font-weight:500}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="kicker">Trial — not baked in</div>
+  <h1>Button weights</h1>
+  <p class="lede">Every Gilroy cut you sent, on the button as it is built today (20px, 0.14em tracking, uppercase, pill). Current shipped weight is Heavy&nbsp;800, bottom row.</p>
+
+  <div class="row"><div class="meta"><div class="wname">Light</div><div class="wnum">300</div></div>
+    <div class="set"><button class="btn primary" style="font-weight:300">Book a call</button><button class="btn solid" style="font-weight:300">Book a call</button><button class="btn outline" style="font-weight:300">Book a call</button><button class="btn sapphire" style="font-weight:300">Book a call</button></div></div>
+
+  <div class="row"><div class="meta"><div class="wname">Regular</div><div class="wnum">400</div></div>
+    <div class="set"><button class="btn primary" style="font-weight:400">Book a call</button><button class="btn solid" style="font-weight:400">Book a call</button><button class="btn outline" style="font-weight:400">Book a call</button><button class="btn sapphire" style="font-weight:400">Book a call</button></div></div>
+
+  <div class="row"><div class="meta"><div class="wname">Medium</div><div class="wnum">500</div></div>
+    <div class="set"><button class="btn primary" style="font-weight:500">Book a call</button><button class="btn solid" style="font-weight:500">Book a call</button><button class="btn outline" style="font-weight:500">Book a call</button><button class="btn sapphire" style="font-weight:500">Book a call</button></div></div>
+
+  <div class="row"><div class="meta"><div class="wname">Bold</div><div class="wnum">700</div></div>
+    <div class="set"><button class="btn primary" style="font-weight:700">Book a call</button><button class="btn solid" style="font-weight:700">Book a call</button><button class="btn outline" style="font-weight:700">Book a call</button><button class="btn sapphire" style="font-weight:700">Book a call</button></div></div>
+
+  <div class="row"><div class="meta"><div class="wname">Heavy</div><div class="wnum">800 — current</div></div>
+    <div class="set"><button class="btn primary" style="font-weight:800">Book a call</button><button class="btn solid" style="font-weight:800">Book a call</button><button class="btn outline" style="font-weight:800">Book a call</button><button class="btn sapphire" style="font-weight:800">Book a call</button></div></div>
+</div>
+
+<div class="dark">
+  <div class="wrap" style="padding:0">
+    <div class="kicker" style="color:var(--up-grey-ink-dark)">On black</div>
+    <div class="row"><div class="meta"><div class="wname">Regular</div><div class="wnum">400</div></div>
+      <div class="set"><button class="btn primary" style="font-weight:400">Get in touch</button><button class="btn ghost" style="font-weight:400">Get in touch</button><button class="btn sapphire" style="font-weight:400">Get in touch</button></div></div>
+    <div class="row"><div class="meta"><div class="wname">Medium</div><div class="wnum">500</div></div>
+      <div class="set"><button class="btn primary" style="font-weight:500">Get in touch</button><button class="btn ghost" style="font-weight:500">Get in touch</button><button class="btn sapphire" style="font-weight:500">Get in touch</button></div></div>
+    <div class="row"><div class="meta"><div class="wname">Bold</div><div class="wnum">700</div></div>
+      <div class="set"><button class="btn primary" style="font-weight:700">Get in touch</button><button class="btn ghost" style="font-weight:700">Get in touch</button><button class="btn sapphire" style="font-weight:700">Get in touch</button></div></div>
+    <div class="row"><div class="meta"><div class="wname">Heavy</div><div class="wnum">800 — current</div></div>
+      <div class="set"><button class="btn primary" style="font-weight:800">Get in touch</button><button class="btn ghost" style="font-weight:800">Get in touch</button><button class="btn sapphire" style="font-weight:800">Get in touch</button></div></div>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:56px">
+  <div class="kicker">Across sizes — Medium 500 vs Bold 700 vs Heavy 800</div>
+  <div class="row" style="border-top:1px solid var(--up-rule-strong);margin-top:14px">
+    <div class="meta"><div class="wname">Small</div><div class="wnum">16px</div></div>
+    <div class="sizes"><button class="btn sm primary" style="font-weight:500">Enquire</button><button class="btn sm primary" style="font-weight:700">Enquire</button><button class="btn sm primary" style="font-weight:800">Enquire</button><button class="btn sm outline" style="font-weight:500">Enquire</button><button class="btn sm outline" style="font-weight:700">Enquire</button><button class="btn sm outline" style="font-weight:800">Enquire</button></div></div>
+  <div class="row"><div class="meta"><div class="wname">Large</div><div class="wnum">26px</div></div>
+    <div class="sizes"><button class="btn lg primary" style="font-weight:500">Enquire</button><button class="btn lg primary" style="font-weight:700">Enquire</button><button class="btn lg primary" style="font-weight:800">Enquire</button></div></div>
+  <div class="row"><div class="meta"><div class="wname">Square</div><div class="wnum">radius 0</div></div>
+    <div class="sizes"><button class="btn sq primary" style="font-weight:500">Enquire</button><button class="btn sq primary" style="font-weight:700">Enquire</button><button class="btn sq solid" style="font-weight:500">Enquire</button><button class="btn sq solid" style="font-weight:700">Enquire</button></div></div>
+
+  <p class="note">Nothing here is wired into the system — the trial fonts live in <b>sources/font-trial/</b> and load only on this page. <b>Tokens, <span style="white-space:nowrap">fonts.css</span> and Button.jsx are untouched.</b> Tell me which row reads right and I'll bake that one cut in.</p>
+</div>
+</body></html>

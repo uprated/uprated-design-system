@@ -1,0 +1,60 @@
+MEDIUM:     a website
+AESTHETIC:  ONE design, synthesised from the 3 references below — not one
+            design per reference, and not a reproduction of any of them. Take only
+            the quality noted against each, and resolve everything else into a
+            single coherent direction of your own.
+            
+            [1] data-forward agency showcase — grid-lined layout, oversized numerals,
+            vertical sidebar wordmark, editorial typography, red accent, product
+            spotlight, moderate density, motion: horizontal scroll or slide transition
+            between numbered product…, palette #ffffff #111111 #e8443a #f2b8ae
+            [2] data-forward agency showcase — bold condensed type, dark monochrome,
+            numbered sections, vertical sidebar labels, 3D gradient logotype, red
+            accent, moderate density, motion: Scroll-triggered reveal where the glossy
+            3D logo shape rotates or…, palette #0d0d0d #f2f2f2 #e8382d #8a8a8a
+            [3] editorial fashion presentation deck — condensed rotated type, phone
+            mockup, circular stat badges, red accent tag, editorial grid, dense density,
+            motion: none visible; static slide, though the phone screen implies…,
+            palette #141414 #f5f1ea #d6413a #8a8a8a
+REFERENCE:  [1] 01-data-forward-agency-showcase.png (attached)
+            Match its typography scale, spacing rhythm and motion — not its layout,
+            structure or content. Take only: Use a persistent grid of thin rule lines
+            with a rotated numerical index system to give a product catalogue the rigor
+            and pacing of an editorial layout.
+REFERENCE:  [2] 02-data-forward-agency-showcase.png (attached)
+            Match its typography scale, spacing rhythm and motion — not its layout,
+            structure or content. Take only: Use a nearly black canvas with one
+            saturated accent color and oversized condensed type to make an agency case
+            study feel like a brand statement rather than a document.
+REFERENCE:  [3] 03-editorial-fashion-presentation-deck.png (attached)
+            Match its typography scale, spacing rhythm and motion — not its layout,
+            structure or content. Take only: Rotating the headline 90° into a
+            full-height sidebar column frees the centre stage for a device mockup while
+            still giving the type massive presence.
+INTENT:     PRODUCT:
+            AUDIENCE:
+            INTENT:
+            PAGES:
+            TONE:
+            AVOID:
+STACK:      [TODO — e.g. Astro + Tailwind, static, no CMS]
+GUARDRAILS: ALWAYS
+            - Establish a real type scale before writing any layout.
+            - Use one accent colour at most, unless a reference says otherwise.
+            - Make deliberate density choices — sparse or dense, never accidental.
+            - Give interactive elements real hover, focus and active states.
+            - Respect prefers-reduced-motion.
+            
+            NEVER
+            - Purple-to-blue gradients.
+            - Glassmorphism or frosted cards.
+            - Inter as a default choice.
+            - 3D SaaS blobs.
+            - A centred hero with two buttons over a gradient.
+            - Generic "AI-modern" dark mode with glowing borders.
+            - Emoji used as iconography.
+            - Lorem ipsum in anything meant to be judged.
+            
+            PROCESS
+            - Never one-shot a design. Produce several genuinely divergent options and
+            show them side by side before settling on one.

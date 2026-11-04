@@ -1,0 +1,48 @@
+:root {
+  /* Greyscale */
+  --up-black: #000000;
+  --up-white: #FFFFFF;
+
+  /* Primary */
+  --up-green: #A6FE5A;      /* Electric Green */
+  --up-sapphire: #5F5EF5;   /* Electric Sapphire */
+
+  /* Secondary / overlay — graphs, data viz, supporting graphics only */
+  --up-orange: #FE5900;
+  --up-pink: #EFB5E8;
+
+  /* Alert — the one functional colour. Not a brand colour: UI states only. */
+  --up-red: #F02400;            /* fills, rules, icons, focus rings */
+  --up-red-ink: #C41B00;        /* red text on white — meets 4.5:1 */
+  --up-red-inverse: #FF6A4D;    /* red text on black */
+  --up-red-surface: #FFEDE9;    /* tinted alert ground on light */
+
+  /* Neutrals derived for screen use */
+  --up-grey-100: #EEEEEE;
+  --up-grey-200: #E2E2E2;
+  --up-grey-300: #DDDDDD;
+  --up-grey-500: #8A8A8A;
+  --up-grey-600: #555555;
+  --up-grey-700: #333333;
+  --up-grey-ink-dark: #B8B8B8; /* body copy on black */
+
+  /* Semantic — light ground */
+  --up-surface: var(--up-white);
+  --up-surface-inverse: var(--up-black);
+  --up-text: var(--up-black);
+  --up-text-muted: var(--up-grey-600);
+  --up-text-label: var(--up-grey-500);
+  --up-accent: var(--up-green);
+  --up-accent-alt: var(--up-sapphire);
+  --up-rule: var(--up-grey-300);
+  --up-rule-strong: #111111;
+  --up-alert: var(--up-red);
+  --up-text-alert: var(--up-red-ink);
+  --up-surface-alert: var(--up-red-surface);
+
+  /* Semantic — dark ground */
+  --up-text-inverse: var(--up-white);
+  --up-text-muted-inverse: var(--up-grey-ink-dark);
+  --up-rule-inverse: rgba(255, 255, 255, 0.18);
+  --up-text-alert-inverse: var(--up-red-inverse);
+}
