@@ -76,7 +76,7 @@ The **Web layer** was rebuilt from the live site source supplied as `uploads/Upr
 
 **Layout (web).** Max content width **2000px**, side padding `clamp(20px, 5vw, 96px)`, section padding `clamp(80px, 9vw, 140px)`. Splits use `repeat(auto-fit, minmax(min(100%, 440px), 1fr))`. Sticky headings pin at `top: 140px`.
 
-**Layout (decks).** A 1920×1080 slide with 96px side margins, a 56px top wayfinding rail (section marker, right-aligned), and the lockup bottom-right at 92px high. The title slide is the one exception: lockup top-left, larger. Four-column hairline grids sit behind dividers and covers.
+**Layout (decks).** A 1920×1080 slide with 96px side margins, a 56px top wayfinding rail (section marker, right-aligned), and the lockup bottom-right at 92px high. The title slide is the one exception: lockup top-left, larger. **No background grid lines** — never lay decorative full-height vertical hairlines (column guides) across a slide; they read as faint stray lines. Hairlines only ever divide actual content (see below).
 
 **Rules, not boxes.** Content is divided by hairlines: 1px `#111` to open a block, 1px `#DDD` between rows, 1px `#E2E2E2` between grid columns. **There is no card** in the sense of a bordered, rounded, shadowed container — no shadow system, no corner radii, no elevation. The only rounded object in the entire system is the fully-rounded pill (buttons, gantt bars, pill markers, pill image crops). The one boxed exception on web is the sample report "sheet" on the landing page hero.
 
